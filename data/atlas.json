@@ -1,0 +1,601 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-14T16:05:30Z",
+  "units": "m",
+  "upAxis": "Y",
+  "front": "+Z",
+  "profiles": [
+    {
+      "id": "adult-male-ref",
+      "sex": "male",
+      "age": "adult",
+      "names": {
+        "uk": "Дорослий чоловік (еталонна модель)",
+        "en": "Adult male (reference model)",
+        "la": "Vir adultus"
+      }
+    }
+  ],
+  "systems": [
+    {
+      "id": "skeletal",
+      "names": {
+        "uk": "Скелетна система",
+        "en": "Skeletal system",
+        "la": "Systema skeletale"
+      }
+    },
+    {
+      "id": "articular",
+      "names": {
+        "uk": "З'єднання кісток",
+        "en": "Articular system",
+        "la": "Systema articulare"
+      }
+    },
+    {
+      "id": "muscular",
+      "names": {
+        "uk": "М'язова система",
+        "en": "Muscular system",
+        "la": "Systema musculare"
+      }
+    },
+    {
+      "id": "cardiovascular",
+      "names": {
+        "uk": "Серцево-судинна система",
+        "en": "Cardiovascular system",
+        "la": "Systema cardiovasculare"
+      }
+    },
+    {
+      "id": "nervous",
+      "names": {
+        "uk": "Нервова система",
+        "en": "Nervous system",
+        "la": "Systema nervosum"
+      }
+    },
+    {
+      "id": "digestive",
+      "names": {
+        "uk": "Травна система",
+        "en": "Digestive system",
+        "la": "Systema digestorium"
+      }
+    },
+    {
+      "id": "endocrine",
+      "names": {
+        "uk": "Ендокринна система",
+        "en": "Endocrine system",
+        "la": "Systema endocrinum"
+      }
+    },
+    {
+      "id": "respiratory",
+      "names": {
+        "uk": "Дихальна система",
+        "en": "Respiratory system",
+        "la": "Systema respiratorium"
+      }
+    },
+    {
+      "id": "sensory",
+      "names": {
+        "uk": "Органи чуттів",
+        "en": "Sense organs",
+        "la": "Organa sensuum"
+      }
+    },
+    {
+      "id": "integumentary",
+      "names": {
+        "uk": "Покривна система",
+        "en": "Integumentary system",
+        "la": "Integumentum commune"
+      }
+    },
+    {
+      "id": "urogenital",
+      "names": {
+        "uk": "Сечостатева система",
+        "en": "Urogenital system",
+        "la": "Systema urogenitale"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": "skeleton",
+      "system": "skeletal",
+      "names": {
+        "uk": "Скелет",
+        "en": "Skeleton",
+        "la": "Skeleton"
+      },
+      "structuresUrl": "data/structures/skeleton.json",
+      "assets": [
+        {
+          "id": "skeleton-lod0",
+          "url": "assets/skeleton/skeleton.glb",
+          "bytes": 4383264,
+          "compression": "meshopt",
+          "profile": "adult-male-ref",
+          "triangles": 617837
+        }
+      ],
+      "visibleByDefault": true,
+      "bodyModel": {
+        "referenceProfile": {
+          "ageYears": 30,
+          "sex": "male",
+          "staturePercentile": 50
+        },
+        "rigUrl": "data/rig/skeleton.json",
+        "growthUrl": "data/reference/growth.json",
+        "lifecycleUrl": "data/reference/lifecycle.json",
+        "shapeModelUrl": "data/shape/skeleton-shape-model.json"
+      },
+      "depthOrder": 0
+    },
+    {
+      "id": "brain",
+      "system": "nervous",
+      "depthOrder": 0.3,
+      "names": {
+        "uk": "Головний мозок",
+        "en": "Brain",
+        "la": "Encephalon"
+      },
+      "structuresUrl": "data/structures/brain.json",
+      "assets": [
+        {
+          "id": "brain-lod0",
+          "url": "assets/brain/brain.glb",
+          "bytes": 1502596,
+          "compression": "meshopt",
+          "triangles": 298685
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "heart",
+      "system": "cardiovascular",
+      "depthOrder": 0.4,
+      "names": {
+        "uk": "Серце",
+        "en": "Heart",
+        "la": "Cor"
+      },
+      "structuresUrl": "data/structures/heart.json",
+      "assets": [
+        {
+          "id": "heart-lod0",
+          "url": "assets/heart/heart.glb",
+          "bytes": 565576,
+          "compression": "meshopt",
+          "triangles": 99964
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "glands",
+      "system": "endocrine",
+      "depthOrder": 0.5,
+      "names": {
+        "uk": "Залози й селезінка",
+        "en": "Glands and spleen",
+        "la": "Glandulae et splen"
+      },
+      "structuresUrl": "data/structures/glands.json",
+      "assets": [
+        {
+          "id": "glands-lod0",
+          "url": "assets/glands/glands.glb",
+          "bytes": 230412,
+          "compression": "meshopt",
+          "triangles": 29165
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "urogenital",
+      "system": "urogenital",
+      "depthOrder": 0.6,
+      "names": {
+        "uk": "Сечостатева система",
+        "en": "Urogenital system",
+        "la": "Systema urogenitale"
+      },
+      "structuresUrl": "data/structures/urogenital.json",
+      "assets": [
+        {
+          "id": "urogenital-lod0",
+          "url": "assets/urogenital/urogenital.glb",
+          "bytes": 291716,
+          "compression": "meshopt",
+          "triangles": 35840
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "digestive",
+      "system": "digestive",
+      "depthOrder": 0.7,
+      "names": {
+        "uk": "Травна система",
+        "en": "Digestive system",
+        "la": "Systema digestorium"
+      },
+      "structuresUrl": "data/structures/digestive.json",
+      "assets": [
+        {
+          "id": "digestive-lod0",
+          "url": "assets/digestive/digestive.glb",
+          "bytes": 1434356,
+          "compression": "meshopt",
+          "triangles": 230825
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "respiratory",
+      "system": "respiratory",
+      "depthOrder": 0.8,
+      "names": {
+        "uk": "Дихальна система",
+        "en": "Respiratory system",
+        "la": "Systema respiratorium"
+      },
+      "structuresUrl": "data/structures/respiratory.json",
+      "assets": [
+        {
+          "id": "respiratory-lod0",
+          "url": "assets/respiratory/respiratory.glb",
+          "bytes": 1024148,
+          "compression": "meshopt",
+          "triangles": 141516
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "sense",
+      "system": "sensory",
+      "depthOrder": 0.9,
+      "names": {
+        "uk": "Органи чуттів",
+        "en": "Sense organs",
+        "la": "Organa sensuum"
+      },
+      "structuresUrl": "data/structures/sense.json",
+      "assets": [
+        {
+          "id": "sense-lod0",
+          "url": "assets/sense/sense.glb",
+          "bytes": 382352,
+          "compression": "meshopt",
+          "triangles": 77409
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "joints",
+      "system": "articular",
+      "depthOrder": 1,
+      "names": {
+        "uk": "Суглоби",
+        "en": "Joints",
+        "la": "Articulationes"
+      },
+      "structuresUrl": "data/structures/joints.json",
+      "jointsUrl": "data/joints/joints.json",
+      "assets": [
+        {
+          "id": "joints-lod0",
+          "url": "assets/joints/joints.glb",
+          "bytes": 710084,
+          "compression": "meshopt",
+          "profile": "adult-male-ref",
+          "triangles": 95554
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "ligaments",
+      "system": "articular",
+      "depthOrder": 2,
+      "names": {
+        "uk": "Зв'язки",
+        "en": "Ligaments",
+        "la": "Ligamenta"
+      },
+      "structuresUrl": "data/structures/ligaments.json",
+      "assets": [
+        {
+          "id": "ligaments-lod0",
+          "url": "assets/ligaments/ligaments.glb",
+          "bytes": 1024084,
+          "compression": "meshopt",
+          "triangles": 130884
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "veins",
+      "system": "cardiovascular",
+      "depthOrder": 2.4,
+      "names": {
+        "uk": "Вени",
+        "en": "Veins",
+        "la": "Venae"
+      },
+      "structuresUrl": "data/structures/veins.json",
+      "assets": [
+        {
+          "id": "veins-lod0",
+          "url": "assets/veins/veins.glb",
+          "bytes": 2522912,
+          "compression": "meshopt",
+          "triangles": 406589
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "arteries",
+      "system": "cardiovascular",
+      "depthOrder": 2.6,
+      "names": {
+        "uk": "Артерії",
+        "en": "Arteries",
+        "la": "Arteriae"
+      },
+      "structuresUrl": "data/structures/arteries.json",
+      "assets": [
+        {
+          "id": "arteries-lod0",
+          "url": "assets/arteries/arteries.glb",
+          "bytes": 2920276,
+          "compression": "meshopt",
+          "triangles": 400872
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "nerves",
+      "system": "nervous",
+      "depthOrder": 2.8,
+      "names": {
+        "uk": "Нерви",
+        "en": "Nerves",
+        "la": "Nervi"
+      },
+      "structuresUrl": "data/structures/nerves.json",
+      "assets": [
+        {
+          "id": "nerves-lod0",
+          "url": "assets/nerves/nerves.glb",
+          "bytes": 3180928,
+          "compression": "meshopt",
+          "triangles": 275780
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "muscles",
+      "system": "muscular",
+      "depthOrder": 3,
+      "names": {
+        "uk": "М'язи",
+        "en": "Muscles",
+        "la": "Musculi"
+      },
+      "structuresUrl": "data/structures/muscles.json",
+      "assets": [
+        {
+          "id": "muscles-lod0",
+          "url": "assets/muscles/muscles.glb",
+          "bytes": 7032180,
+          "compression": "meshopt",
+          "triangles": 1130553
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    },
+    {
+      "id": "skin",
+      "system": "integumentary",
+      "depthOrder": 10,
+      "names": {
+        "uk": "Шкіра",
+        "en": "Skin",
+        "la": "Cutis"
+      },
+      "structuresUrl": "data/structures/skin.json",
+      "assets": [
+        {
+          "id": "skin-lod0",
+          "url": "assets/skin/skin.glb",
+          "bytes": 951524,
+          "compression": "meshopt",
+          "triangles": 149703
+        }
+      ],
+      "visibleByDefault": false,
+      "bindsTo": "skeleton"
+    }
+  ],
+  "attribution": [
+    {
+      "id": "bodyparts3d",
+      "text": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "Моделі змінено: відібрано кістки, зуби, реберні хрящі та міжхребцеві диски; змінено систему координат і одиниці; файли однієї структури об'єднано; геометрію стиснено. Назви українською та латиною, групування й описи додано в Anatomique.\n\nМоделі серця, артерій і вен змінено: відібрано стінки камер, клапани, сосочкові м'язи, артерії й вени; дублікати вилучено, кілька файлів з хибними назвами чи боками перейменовано або вилучено (перелік у docs/research/vessels-notes.md); змінено систему координат і одиниці; геометрію спрощено (тонкі судини лишаються трубками щонайменше з шести граней) і стиснено, додано прив'язку до кісток для руху (скін). Назви українською та латиною, групування, граф судин (осьові лінії, радіуси, батьківські судини) додано в Anatomique.\n\nМоделі головного мозку змінено: відібрано звивини, ядра, спайки, шлуночки, стовбур і мозочок; половини серединних структур об'єднано, дублікати й уламки вилучено, мітки боків виправлено за положенням; змінено систему координат і одиниці; геометрію спрощено й стиснено, додано прив'язку до кісток (скін). Назви українською та латиною, групування й описи додано в Anatomique. Хребці й довгастий мозок BodyParts3D використано для допасування спинного мозку Visible Human Male.\n\nМоделі органів дихальної, травної, сечостатевої систем і залоз змінено: відібрано файли за деревами понять джерела, дублікати вилучено, частини одного органа об'єднано, сегменти печінки з помилковими мітками перепідписано за положенням; від висхідної ободової кишки відрізано сліпу, від низхідної — сигмоподібну (площиною, зріз закрито); для жіночого тіла тазові частини сечоводів вигнуто до жіночого сечового міхура (згенеровано); змінено систему координат і одиниці; геометрію спрощено й стиснено, додано прив'язку до кісток (скін). Кістки, бронхи, серце, судини й м'язи джерела використано для перенесення й допасування органів Visible Human Male. Назви українською та латиною, групування й описи додано в Anatomique.\n\nШар «Зв'язки»: узято довгу підошвову зв'язку, міжкісткові перетинки передпліччя й гомілки та тримач згиначів зап'ястка; змінено систему координат і одиниці, зварено шви, закрито дрібні отвори, додано ваги прив'язки до кісток; геометрію стиснено.\n\nМоделі м'язів змінено: відібрано м'язи й сухожилки, частини одного м'яза об'єднано, дублікати й уламки вилучено, мітки боків виправлено за положенням; змінено систему координат і одиниці; геометрію спрощено й стиснено, додано прив'язку до кісток (скін). Назви українською та латиною, групування, описи, місця прикріплення, дії й іннервацію додано в Anatomique.\n\nМоделі нервів змінено: відібрано черепні нерви, їхні гілки й війковий вузол; дублікати зорових нервів вилучено; змінено систему координат і одиниці; геометрію стиснено, додано прив'язку до кісток (скін). Назви українською та латиною, групування й описи додано в Anatomique. Ті самі кістки BodyParts3D використано для виправлення трас нервів SPARC.\n\nМоделі органів чуттів змінено: відібрано частини очних яблук, хрящі повік, слізний апарат, зовнішні вуха й хрящі носа; модель обох вух розділено на праве й ліве, уламки вилучено; змінено систему координат і одиниці; геометрію спрощено й стиснено, додано прив'язку до кісток (скін). Назви українською та латиною, групування й описи додано в Anatomique.\n\nМодель шкіри змінено: зі шкіри-оболонки завтовшки ≈ 2 мм залишено зовнішню поверхню, очні щілини закрито згенерованими латками, поверхню поділено на ділянки тіла (ділянку губ — за моделлю губ джерела, яку саму не показано); волосся голови, брови й лобкове волосся відсунуто від шкіри на 0,5 мм; там, де кістки чи м'язи інших шарів виходили крізь шкіру в спокої, шкіру плавно відсунуто назовні (до 9,4 мм); до шкіри додано копію зовнішніх вух, відсунуту на 0,4 мм назовні; змінено систему координат і одиниці, деякі ребра поділено навпіл, геометрію стиснено, додано прив'язку до кісток (скін). Для жіночого тіла ділянку грудей і ділянку промежини з чоловічими зовнішніми статевими органами замінено жіночими варіантами (див. HuBMAP HRA, Skin, Female), а лобкове волосся джерела, вирізане навколо кореня статевого члена, показано лише на чоловічому тілі. Назви українською та латиною, назви ділянок і групування додано в Anatomique.",
+        "en": "The models were modified: bones, teeth, costal cartilages and intervertebral discs were selected; coordinate system and units were changed; files of one structure were merged; geometry was compressed. Ukrainian and Latin names, grouping and descriptions were added by Anatomique.\n\nThe heart, artery and vein models were modified: walls of the chambers, valves, papillary muscles, arteries and veins were selected; duplicates removed, a few files with wrong names or sides renamed or left out (listed in docs/research/vessels-notes.md); coordinate system and units were changed; geometry was simplified (thin vessels stay tubes of at least six sides) and compressed and bound to the bones for motion (skin). Ukrainian and Latin names, grouping and the vessel graph (centre lines, radii, parent vessels) were added by Anatomique.\n\nThe brain models were modified: gyri, nuclei, commissures, ventricles, brainstem and cerebellum were selected; halves of median structures merged, duplicates and fragments removed, side labels corrected from the geometry; coordinate system and units were changed; geometry was simplified and compressed and bound to the bones (skin). Ukrainian and Latin names, grouping and descriptions were added by Anatomique. The BodyParts3D vertebrae and medulla oblongata were used to fit the Visible Human Male spinal cord.\n\nThe models of the respiratory, digestive and urogenital organs and the glands were modified: files were selected from the source's concept trees, duplicates removed, parts of one organ merged, mislabelled liver segments relabelled by position; the caecum was cut off the ascending colon and the sigmoid colon off the descending colon (by a plane, the cut capped); for the female body the pelvic parts of the ureters were bent to the female bladder (generated); coordinate system and units were changed; geometry was simplified and compressed and bound to the bones (skin). The source's bones, bronchi, heart, vessels and muscles were used to carry and fit the Visible Human Male organs. Ukrainian and Latin names, grouping and descriptions were added by Anatomique.\n\nLigaments layer: the long plantar ligament, the interosseous membranes of the forearm and the leg and the flexor retinaculum of the wrist were taken; coordinate system and units were changed, seams welded, small holes closed, skin weights to the bones added; geometry was compressed.\n\nThe muscle models were modified: muscles and tendons were selected, parts of one muscle merged, duplicates and fragments removed, side labels corrected from the geometry; coordinate system and units were changed; geometry was simplified and compressed and bound to the bones (skin). Ukrainian and Latin names, grouping, descriptions, attachments, actions and innervation were added by Anatomique.\n\nThe nerve models were modified: cranial nerves, their branches and the ciliary ganglion were selected; duplicate optic nerves removed; coordinate system and units were changed; geometry was compressed and bound to the bones (skin). Ukrainian and Latin names, grouping and descriptions were added by Anatomique. The same BodyParts3D bones were used to correct the SPARC nerve paths.\n\nThe sense organ models were modified: parts of the eyeballs, tarsal plates, lacrimal apparatus, external ears and nasal cartilages were selected; the model of both ears was split into a right and a left ear, fragments removed; coordinate system and units were changed; geometry was simplified and compressed and bound to the bones (skin). Ukrainian and Latin names, grouping and descriptions were added by Anatomique.\n\nThe skin model was modified: of the ≈ 2 mm thick skin shell the outer surface was kept, the palpebral fissures were closed by generated patches, the surface was divided into regions of the body (the lips region after the source's lip model, which itself is not shown); hair of the head, eyebrows and pubic hair were moved 0.5 mm off the skin; where bones or muscles of the other layers came through the skin at rest, the skin was pushed out smoothly (up to 9.4 mm); a copy of the external ears, moved 0.4 mm outwards, was added to the skin; coordinate system and units were changed, some edges were split in half, the geometry was compressed and bound to the bones (skin). For the female body the chest region and the perineum region with the male external genitalia were replaced by female variants (see HuBMAP HRA, Skin, Female), and the source's pubic hair, cut out round the root of the penis, is shown on the male body only. Ukrainian and Latin names, region names and grouping were added by Anatomique."
+      }
+    },
+    {
+      "id": "joints-rom-sources",
+      "text": "Ranges of motion: CDC Joint Range of Motion Study (Soucie et al., Haemophilia 2011) and McKay et al., Neurology 2017 (1000 Norms Project); mean values quoted with citation.",
+      "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+      "license": null,
+      "licenseUrl": null,
+      "changes": {
+        "uk": "Узято середні значення для дорослих; повні посилання у файлі каталогу суглобів.",
+        "en": "Mean values for adults were taken; full citations are in the joint catalogue file."
+      }
+    },
+    {
+      "id": "opensim-jam",
+      "text": "OpenSim-JAM jam-resources, knee model lenhart2015 (Lenhart RL, Kaiser J, Smith CR, Thelen DG, 2015; Smith CR et al.), licensed under the Apache License 2.0",
+      "url": "https://github.com/opensim-jam-org/jam-resources",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "licenseFile": "assets/ligaments/LICENSE-opensim-jam.txt",
+      "changes": {
+        "uk": "Використано лише точки прикріплення зв'язок коліна (передня й задня хрестоподібні, колатеральні, зв'язка наколінка): кістки моделі суміщено з кістками Anatomique, точки перенесено на них і віддзеркалено для лівого коліна; самі зв'язки побудовано заново в Anatomique.\n\nМеханіка м'язів: з моделі lenhart2015 узято максимальну ізометричну силу, оптимальну довжину волокна й кут перистості 44 м'язів правої нижньої кінцівки; частини одного м'яза об'єднано (сила — сума, довжина й кут — середні, зважені силою), проксимальну частину великого привідного м'яза віднесено до малого привідного, спільний привід близнюкових м'язів розділено між верхнім і нижнім за об'ємами мешів; значення застосовано до обох боків; лінії дії побудовано заново з мешів Anatomique.",
+        "en": "Only the attachment points of the knee ligaments (cruciate, collateral and patellar) were used: the model's bones were registered to Anatomique's bones, the points moved onto them and mirrored for the left knee; the ligaments themselves were built anew by Anatomique.\n\nMuscle mechanics: the maximum isometric force, optimal fibre length and pennation angle of the 44 right lower-limb muscles of lenhart2015 were taken; parts of one muscle were merged (force summed, length and angle force-weighted), the proximal part of adductor magnus was assigned to adductor minimus, the shared gemelli actuator split between the superior and inferior gemellus by mesh volume; the values applied to both sides; the lines of action were built anew from Anatomique's meshes."
+      }
+    },
+    {
+      "id": "opensim-arm26",
+      "text": "OpenSim model Arm26 (opensim-models; The OpenSim Development Team: J. Reinbolt, A. Seth, A. Habib, S. Hamner; adapted from a model originally created by Kate Holzbaur), licensed under CC BY 3.0",
+      "url": "https://github.com/opensim-org/opensim-models/blob/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Arm26/arm26.osim",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": {
+        "uk": "Механіка м'язів: з моделі взято лише чотири властивості шести м'язів руки (максимальна ізометрична сила, оптимальна довжина волокна, довжина ненапруженого сухожилка, кут перистості); головки двоголового й триголового м'язів об'єднано в м'язи Anatomique (сила — сума, довжина волокна й кут — середні, зважені силою), значення застосовано до обох боків; лінії дії побудовано заново з мешів Anatomique.",
+        "en": "Muscle mechanics: only four properties of the model's six arm muscles were taken (maximum isometric force, optimal fibre length, tendon slack length, pennation angle); the heads of biceps and triceps were merged into Anatomique's muscles (force summed, fibre length and pennation force-weighted), the values applied to both sides; the lines of action were built anew from Anatomique's meshes."
+      }
+    },
+    {
+      "id": "bmclab-bsp",
+      "text": "Body segment parameters: BMClab/BMC (M. Duarte, R. N. Watanabe), licensed under CC Attribution 4.0 International, after de Leva (1996)",
+      "url": "https://github.com/BMClab/BMC",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "Маси, центри мас і радіуси інерції сегментів тіла (чоловіча таблиця) перемасштабовано на довжини сегментів і масу тіла Anatomique; тулуб перерозподілено між грудним, поперековим і тазовим сегментами.",
+        "en": "Segment masses, centres of mass and radii of gyration (male table) were rescaled to the segment lengths and body mass of Anatomique; the trunk was re-divided into thorax, lumbar and pelvis segments."
+      }
+    },
+    {
+      "id": "sparc307",
+      "text": "Soltani E., Fisher L. K., Nickerson D. P., Hunter P., Castaneda Ruan N. A 3D human whole-body model with integrated organs vasculature musculoskeletal and nervous systems for mapping nerves (Version 8) [Data set]. SPARC Portal, Auckland Bioengineering Institute, 2025. https://doi.org/10.26275/bbvg-gj86. Licensed under CC Attribution 4.0 International",
+      "url": "https://doi.org/10.26275/bbvg-gj86",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "З набору взято осьові лінії нервів (файл nervesWithVagus.exf): 936 названих нервів з 964 (вилучено 26 дублікатів нервів BodyParts3D і 2 вироджені лінії; див. docs/research/nerves-notes.md); траси виправлено до кісток BodyParts3D за документованими правилами (міжхребцеві отвори, борозни ребер, зап'ястковий канал, виштовхування з кісток), побудовано трубки з оціненими радіусами, вузли симпатичних стовбурів як еліпсоїди, прив'язку до кісток (скін); назви українською й латиною, групи, корені й граф нервів додано в Anatomique. Траси схематичні.",
+        "en": "The nerve centrelines (file nervesWithVagus.exf) were used: 936 of the 964 named nerves (26 duplicates of BodyParts3D nerves and 2 degenerate lines removed; see docs/research/nerves-notes.md); the paths were corrected to the BodyParts3D bones by documented rules (intervertebral foramina, costal grooves, carpal tunnel, pushing out of bone), turned into tubes with estimated radii, the sympathetic ganglia added as ellipsoids, and bound to the bones (skin); Ukrainian and Latin names, groups, roots and the nerve graph were added by Anatomique. The paths are schematic."
+      }
+    },
+    {
+      "id": "hra",
+      "text": "HuBMAP Human Reference Atlas, 3D Reference Organs of the Visible Human Male by K. Browne and H. Schlehlein: Lung, Male v1.4 (doi:10.48539/HBM532.KLZD.394); Spinal Cord, Male v1.1 (doi:10.48539/HBM575.VDJW.494); Mouth, Male v1.0 (doi:10.48539/HBM568.RFGM.978); Palatine Tonsil, Male, Left and Right v1.2 (doi:10.48539/HBM366.GHGT.974, doi:10.48539/HBM867.FQCX.589); for the registration also Pelvis, Intervertebral Discs, Larynx, Trachea and Large Intestine, Male (doi:10.48539/HBM384.SBWX.873, doi:10.48539/HBM747.XJJX.236, doi:10.48539/HBM362.HNZB.247, doi:10.48539/HBM357.VGJC.676, doi:10.48539/HBM487.ZKSN.693). Licensed under CC Attribution 4.0 International. Visible Human data: Courtesy of the U.S. National Library of Medicine; NLM has not endorsed this application, and the derived models do not reflect the most current or accurate data available from NLM.",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "Спинний мозок (HRA Spinal Cord, Male v1.1, 30 сегментів) перенесено на скелет Anatomique, гладко допасовано до хребтового каналу й довгастого мозку BodyParts3D; відкриті кінці сегментів закрито. Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.\n\nПривушні залози (HRA Mouth, Male v1.0) і піднебінні мигдалики (HRA Palatine Tonsil v1.2) перенесено на скелет Anatomique й допасовано до сусідніх структур BodyParts3D; моделі спрощено. Межі сліпої й сигмоподібної кишки звірено з товстою кишкою HRA (Large Intestine, Male v1.3). Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.\n\nЩитоподібну залозу (мітка VOXEL-MAN SIO) перетворено на поверхню, перенесено на скелет Anatomique й допасовано до гортані й трахеї; верхній полюс частки, обрізаний межею об'єму, домодельовано. Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.\n\nШар «М'язи» (крок K16): таз і міжхребцеві диски HRA входять у реєстрацію Visible Human Male, якою м'язи з міток VOXEL-MAN перенесено на скелет Anatomique.\n\nЛегені: частки й поверхні 20 бронхолегеневих сегментів (HRA Lung, Male v1.4) перенесено на скелет Anatomique й гладко допасовано до грудної порожнини та сегментних бронхів BodyParts3D; межі між сегментами всередині часток змодельовано; бронхи HRA використано лише для допасування. Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.",
+        "en": "The spinal cord (HRA Spinal Cord, Male v1.1, 30 segments) was carried onto the Anatomique skeleton and smoothly fitted into the BodyParts3D vertebral canal and to its medulla oblongata; the open ends of the segments were capped. The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours.\n\nParotid glands (HRA Mouth, Male v1.0) and palatine tonsils (HRA Palatine Tonsil v1.2) were carried onto the Anatomique skeleton and fitted to the neighbouring BodyParts3D structures; the models were simplified. The borders of the caecum and sigmoid colon were compared with the HRA large intestine (Large Intestine, Male v1.3). The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours.\n\nThe thyroid gland (VOXEL-MAN SIO label) was turned into a surface, carried onto the Anatomique skeleton and fitted to the larynx and trachea; the upper pole of the lobe cut by the volume border was completed by a model. The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours.\n\nMuscles layer (step K16): the HRA pelvis and intervertebral discs are part of the Visible Human Male registration that carried the muscles of the VOXEL-MAN labels onto the Anatomique skeleton.\n\nLungs: the lobes and the surfaces of the 20 bronchopulmonary segments (HRA Lung, Male v1.4) were carried onto the Anatomique skeleton and smoothly fitted into the BodyParts3D chest cavity and around its segmental bronchi; the borders between segments inside the lobes are modelled; the HRA bronchi were used for the fit only. The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours."
+      }
+    },
+    {
+      "id": "voxelman-sio",
+      "text": "Segmented Internal Organs of the Visible Human Male, VOXEL-MAN (K. H. Höhne, B. Pflesser, A. Pommert, M. Riemer, T. Schiemann, R. Schubert, U. Schumacher, U. Tiede), Zenodo 2025, doi:10.5281/zenodo.15882019. Licensed under CC Attribution 4.0 International. Courtesy of the U.S. National Library of Medicine; NLM has not endorsed this application, and the derived models do not reflect the most current or accurate data available from NLM.",
+      "url": "https://doi.org/10.5281/zenodo.15882019",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "Спинний мозок (HRA Spinal Cord, Male v1.1, 30 сегментів) перенесено на скелет Anatomique, гладко допасовано до хребтового каналу й довгастого мозку BodyParts3D; відкриті кінці сегментів закрито. Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.\n\nПривушні залози (HRA Mouth, Male v1.0) і піднебінні мигдалики (HRA Palatine Tonsil v1.2) перенесено на скелет Anatomique й допасовано до сусідніх структур BodyParts3D; моделі спрощено. Межі сліпої й сигмоподібної кишки звірено з товстою кишкою HRA (Large Intestine, Male v1.3). Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.\n\nЩитоподібну залозу (мітка VOXEL-MAN SIO) перетворено на поверхню, перенесено на скелет Anatomique й допасовано до гортані й трахеї; верхній полюс частки, обрізаний межею об'єму, домодельовано. Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.\n\nШар «М'язи» (крок K16): з міток VOXEL-MAN узято м'язи, яких немає в BodyParts3D (внутрішній косий м'яз живота, квадратний м'яз попереку, прямий м'яз живота, поперечний м'яз живота); мітки перетворено на поверхні, спрощено, перенесено на скелет Anatomique (реєстрація Visible Human Male) і допасовано до кісток прикріплення та сусідніх м'язів; частину вокселів «некласифікованих м'язів» приєднано за правилами, описаними в docs/research/missing-muscles-notes.md.\n\nЛегені: частки й поверхні 20 бронхолегеневих сегментів (HRA Lung, Male v1.4) перенесено на скелет Anatomique й гладко допасовано до грудної порожнини та сегментних бронхів BodyParts3D; межі між сегментами всередині часток змодельовано; бронхи HRA використано лише для допасування. Тіло Visible Human Male перенесено на скелет Anatomique: одне перетворення подібності між наборами HRA і VOXEL-MAN, підгонка кожної кістки (VOXEL-MAN: хребці, ребра, хрящі, груднина, ключиці, лопатки; HRA: таз, крижі, міжхребцеві диски, нижня щелепа, зуби) до кісток BodyParts3D і гладке нежорстке поле (тонкопластинковий сплайн); далі місцеве гладке допасування органів до сусідів BodyParts3D.",
+        "en": "The spinal cord (HRA Spinal Cord, Male v1.1, 30 segments) was carried onto the Anatomique skeleton and smoothly fitted into the BodyParts3D vertebral canal and to its medulla oblongata; the open ends of the segments were capped. The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours.\n\nParotid glands (HRA Mouth, Male v1.0) and palatine tonsils (HRA Palatine Tonsil v1.2) were carried onto the Anatomique skeleton and fitted to the neighbouring BodyParts3D structures; the models were simplified. The borders of the caecum and sigmoid colon were compared with the HRA large intestine (Large Intestine, Male v1.3). The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours.\n\nThe thyroid gland (VOXEL-MAN SIO label) was turned into a surface, carried onto the Anatomique skeleton and fitted to the larynx and trachea; the upper pole of the lobe cut by the volume border was completed by a model. The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours.\n\nMuscles layer (step K16): the muscles BodyParts3D lacks (internal oblique, quadratus lumborum, rectus abdominis, transversus abdominis) were taken from the VOXEL-MAN labels; the labels were turned into surfaces, simplified, carried onto the Anatomique skeleton (Visible Human Male registration) and fitted to their attachment bones and neighbouring muscles; some voxels of the “unclassified muscles” label were added by the rules in docs/research/missing-muscles-notes.md.\n\nLungs: the lobes and the surfaces of the 20 bronchopulmonary segments (HRA Lung, Male v1.4) were carried onto the Anatomique skeleton and smoothly fitted into the BodyParts3D chest cavity and around its segmental bronchi; the borders between segments inside the lobes are modelled; the HRA bronchi were used for the fit only. The Visible Human Male body was carried onto the Anatomique skeleton: one similarity between the HRA and VOXEL-MAN data sets, a fit of every bone (VOXEL-MAN: vertebrae, ribs, cartilages, sternum, clavicles, scapulae; HRA: pelvis, sacrum, intervertebral discs, mandible, teeth) to the BodyParts3D bones and a smooth non-rigid field (thin-plate spline); then a local smooth fit of the organs to their BodyParts3D neighbours."
+      }
+    },
+    {
+      "id": "hra-female",
+      "text": "HuBMAP Human Reference Atlas, 3D Reference Organs of the Visible Human Female by K. Browne and H. Schlehlein: Uterus v1.2 (doi:10.48539/HBM627.VTKD.892); Ovary, Female, Left and Right v1.3 (doi:10.48539/HBM695.KCXS.294, doi:10.48539/HBM277.TVMB.676); Fallopian Tube, Female, Left and Right v1.2 (doi:10.48539/HBM529.KBQT.896, doi:10.48539/HBM952.XJJV.857); Urinary Bladder, Female v1.2 (doi:10.48539/HBM595.LMKX.573); 3D Reference Organ Set for Female v1.10 (vagina and the ligaments of the uterus and ovaries; for the registration the vertebrae, discs and lungs; doi:10.48539/HBM637.DWBM.744); Breast (mammary gland), Female, Left and Right v1.1 by H. Schlehlein, a sculpted model (doi:10.48539/HBM533.BNJL.834, doi:10.48539/HBM235.CHRK.259); for the registration also Pelvis, Sternum and Manubrium, Female (doi:10.48539/HBM853.VCFM.778, doi:10.48539/HBM669.VLNS.645, doi:10.48539/HBM668.VJNV.946). Licensed under CC Attribution 4.0 International. Visible Human data: Courtesy of the U.S. National Library of Medicine; NLM has not endorsed this application, and the derived models do not reflect the most current or accurate data available from NLM.",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "Молочні залози (виліплена модель HRA) перенесено на грудну клітку Anatomique й відсунуто від ребер і грудних м'язів; частини перебудовано як замкнені поверхні й спрощено. Тіло Visible Human Female перенесено на скелет Anatomique двома гладкими нежорсткими полями (тонкопластинковий сплайн): таз (кульшові кістки, крижі з куприком, два нижні поперекові хребці й диски) і грудна клітка (груднина, грудні хребці й диски, поверхні легень); далі органи таза як одне ціле зсунуто й гладко допасовано до кісток, м'язів, кишок і судин еталонного тіла.\n\nЖіноче тіло: матку (поділено на дно, тіло, перешийок і шийку за названими ділянками поверхні джерела; межі всередині змодельовано), піхву, маткові труби, яєчники, сечовий міхур і зв'язки матки й яєчників перенесено на скелет Anatomique й допасовано до кісток, м'язів, кишок і судин; маткові труби й яєчники кожного боку зсунуто як ціле; моделі перебудовано як замкнені поверхні й спрощено. Тіло Visible Human Female перенесено на скелет Anatomique двома гладкими нежорсткими полями (тонкопластинковий сплайн): таз (кульшові кістки, крижі з куприком, два нижні поперекові хребці й диски) і грудна клітка (груднина, грудні хребці й диски, поверхні легень); далі органи таза як одне ціле зсунуто й гладко допасовано до кісток, м'язів, кишок і судин еталонного тіла.",
+        "en": "The mammary glands (the sculpted HRA model) were carried onto the Anatomique chest and pushed off the ribs and chest muscles; the parts were rebuilt as closed surfaces and simplified. The Visible Human Female body was carried onto the Anatomique skeleton by two smooth non-rigid fields (thin-plate splines): the pelvis (hip bones, sacrum with coccyx, the two lowest lumbar vertebrae and discs) and the chest (sternum, thoracic vertebrae and discs, lung surfaces); then the pelvic organs were moved as one body and smoothly fitted to the bones, muscles, intestines and vessels of the reference body.\n\nFemale body: the uterus (divided into the fundus, body, isthmus and cervix by the named regions of the source's surface; the borders inside modelled), vagina, uterine tubes, ovaries, urinary bladder and the ligaments of the uterus and ovaries were carried onto the Anatomique skeleton and fitted to the bones, muscles, intestines and vessels; the tubes and ovaries of each side were moved as one piece; the models were rebuilt as closed surfaces and simplified. The Visible Human Female body was carried onto the Anatomique skeleton by two smooth non-rigid fields (thin-plate splines): the pelvis (hip bones, sacrum with coccyx, the two lowest lumbar vertebrae and discs) and the chest (sternum, thoracic vertebrae and discs, lung surfaces); then the pelvic organs were moved as one body and smoothly fitted to the bones, muscles, intestines and vessels of the reference body."
+      }
+    },
+    {
+      "id": "hra-female-skin",
+      "text": "HuBMAP Human Reference Atlas, 3D Reference Organ for Skin, Female v1.5 by K. Browne and H. Schlehlein (doi:10.48539/HBM453.MVPL.398), with the Breast (mammary gland), Female, Left and Right v1.1 models (doi:10.48539/HBM533.BNJL.834, doi:10.48539/HBM235.CHRK.259) for the shape of the breasts. Licensed under CC Attribution 4.0 International. Visible Human data: Courtesy of the U.S. National Library of Medicine; NLM has not endorsed this application, and the derived models do not reflect the most current or accurate data available from NLM.",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": {
+        "uk": "Для жіночого тіла шару «Шкіра» поверхню промежини взято з поверхні тіла Skin, Female, перенесеної на скелет Anatomique полем таза (кроку O8) і плавно підігнаної до сусідньої шкіри; поверхню переділено на рівні трикутники. Груди жіночого тіла — це стінка грудей еталонного тіла, з'єднана з жировим тілом молочних залоз HRA (у шарі «Залози й селезінка»); перехід між ними й підняття над соском згенеровано.",
+        "en": "For the female body of the Skin layer the surface of the perineum was taken from the body surface of Skin, Female, carried onto the Anatomique skeleton by the pelvis field (of step O8) and smoothly fitted to the surrounding skin; the surface was remeshed into even triangles. The chest of the female body is the chest wall of the reference body joined with the adipose bodies of the HRA mammary glands (in the Glands and spleen layer); the transition between them and the rise over the nipple are generated."
+      }
+    }
+  ],
+  "motion": {
+    "examples": {
+      "url": "data/motion/examples.json",
+      "bytes": 10131
+    },
+    "kinematics": {
+      "url": "data/rig/kinematics.json",
+      "bytes": 198787
+    },
+    "muscleMechanics": {
+      "url": "data/muscles/mechanics.json",
+      "bytes": 391886
+    },
+    "nerveGraph": {
+      "url": "data/nerves/graph.json",
+      "bytes": 735983
+    },
+    "passive": {
+      "url": "data/motion/passive.json",
+      "bytes": 12298
+    },
+    "physical": {
+      "url": "data/body/physical.json",
+      "bytes": 245401
+    },
+    "poses": {
+      "url": "data/rig/poses.json",
+      "bytes": 48987
+    },
+    "vesselGraph": {
+      "url": "data/vessels/graph.json",
+      "bytes": 495546
+    }
+  }
+}

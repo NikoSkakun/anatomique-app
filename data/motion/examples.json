@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "verified": false,
+  "generatedAt": "2026-12-15",
+  "conventions": {
+    "units": "radians, kilograms, metres (reference world: Y up, +Z front, +X = body's left)",
+    "examples": "a subset of the scenario draft (docs/design/simulation-platform.md, section 4): environment.gravity (m/s², world), start.pose (preset id of poses.json, then DoF values and group values, anatomical), attach (masses on body segments of physical.json; offset from the segment's centre of mass or null), hold.by = 'muscles' (find the activations that hold the start pose)",
+    "sets": "activation sets for the forward problem: muscle structure id → activation 0…1",
+    "missingMuscles": "muscles the source (BodyParts3D) lacks (docs/known-issues.md 16.1), with the rig joints they would move (id prefixes) and the movements they would make there (movement ids, either side of a pair: lateral_flexion and rotation stand for both sides) — the app names them when the muscles cannot make that movement of such a joint"
+  },
+  "examples": [
+    {
+      "id": "forearm-horizontal",
+      "names": {
+        "uk": "Передпліччя горизонтально",
+        "en": "Forearm held horizontal"
+      },
+      "description": {
+        "uk": "Лівий лікоть зігнуто на 90°, передпліччя горизонтально. Вагу передпліччя й кисті тримають згиначі ліктя.",
+        "en": "The left elbow is bent to 90°, the forearm horizontal. The elbow flexors hold the weight of the forearm and hand."
+      },
+      "environment": {
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "start": {
+        "pose": {
+          "preset": "anatomical",
+          "dofs": {
+            "elbow.humeroulnar.left.flexion": 1.5708
+          }
+        }
+      },
+      "attach": [],
+      "hold": {
+        "by": "muscles"
+      },
+      "focus": [
+        "elbow.humeroulnar.left"
+      ]
+    },
+    {
+      "id": "forearm-horizontal-5kg",
+      "names": {
+        "uk": "Передпліччя горизонтально, 5 кг у кисті",
+        "en": "Forearm horizontal, 5 kg in the hand"
+      },
+      "description": {
+        "uk": "Те саме, але в лівій кисті вантаж 5 кг: згиначам ліктя доводиться працювати набагато сильніше.",
+        "en": "The same with a 5 kg weight in the left hand: the elbow flexors have to work much harder."
+      },
+      "environment": {
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "start": {
+        "pose": {
+          "preset": "anatomical",
+          "dofs": {
+            "elbow.humeroulnar.left.flexion": 1.5708
+          }
+        }
+      },
+      "attach": [
+        {
+          "id": "hand.left",
+          "massKg": 5,
+          "to": "hand.left",
+          "offset": null
+        }
+      ],
+      "hold": {
+        "by": "muscles"
+      },
+      "focus": [
+        "elbow.humeroulnar.left"
+      ]
+    },
+    {
+      "id": "arm-raised-side",
+      "names": {
+        "uk": "Рука піднята вбік",
+        "en": "Arm raised to the side"
+      },
+      "description": {
+        "uk": "Ліву руку піднято вбік до горизонталі: вагу руки тримають дельтоподібний і надостьовий м'язи, лопатку — м'язи плечового пояса.",
+        "en": "The left arm is raised sideways to the horizontal: the deltoid and supraspinatus hold the arm, the girdle muscles the scapula."
+      },
+      "environment": {
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "start": {
+        "pose": {
+          "preset": "anatomical",
+          "groups": {
+            "upper.left.arm_abduction": 1.5708
+          }
+        }
+      },
+      "attach": [],
+      "hold": {
+        "by": "muscles"
+      },
+      "focus": [
+        "shoulder.left"
+      ]
+    },
+    {
+      "id": "head-forward",
+      "names": {
+        "uk": "Голова нахилена вперед",
+        "en": "Head bent forward"
+      },
+      "description": {
+        "uk": "Шию зігнуто на 20°: центр мас голови виходить уперед, і голову тримають розгиначі шиї.",
+        "en": "The neck is bent by 20°: the head's centre of mass moves forward and the neck extensors hold the head."
+      },
+      "environment": {
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "start": {
+        "pose": {
+          "preset": "anatomical",
+          "groups": {
+            "spine.cervical.flexion": 0.35
+          }
+        }
+      },
+      "attach": [],
+      "hold": {
+        "by": "muscles"
+      },
+      "focus": [
+        "atlantooccipital",
+        "intervertebral.C4-C5"
+      ]
+    },
+    {
+      "id": "squat",
+      "names": {
+        "uk": "Присідання",
+        "en": "Squat"
+      },
+      "description": {
+        "uk": "Поза присідання. Опори на підлогу в моделі немає: таз нерухомий, а ноги тримають м'язи як підняті — у справжньому присіданні їх навантажує вага тіла через стопи.",
+        "en": "A squat pose. The model has no floor: the pelvis is fixed and the muscles hold the legs as if lifted — in a real squat the body's weight loads them through the feet."
+      },
+      "environment": {
+        "gravity": [
+          0,
+          -9.81,
+          0
+        ]
+      },
+      "start": {
+        "pose": {
+          "preset": "squat"
+        }
+      },
+      "attach": [],
+      "hold": {
+        "by": "muscles"
+      },
+      "focus": [
+        "hip.left",
+        "knee.tibiofemoral.left"
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "elbows-flex",
+      "names": {
+        "uk": "Згинання обох ліктів",
+        "en": "Both elbows flexing"
+      },
+      "activations": {
+        "AQ.muscles.biceps-brachii.left": 0.4,
+        "AQ.muscles.biceps-brachii.right": 0.4,
+        "FMA37669": 0.4,
+        "FMA37668": 0.4,
+        "FMA38487": 0.4,
+        "FMA38486": 0.4
+      }
+    },
+    {
+      "id": "fists",
+      "names": {
+        "uk": "Кулаки",
+        "en": "Fists"
+      },
+      "activations": {
+        "FMA38470": 0.6,
+        "FMA38471": 0.6,
+        "FMA38479": 0.6,
+        "FMA38480": 0.6,
+        "FMA38482": 0.6,
+        "FMA38484": 0.6
+      }
+    },
+    {
+      "id": "shoulders-abduct",
+      "names": {
+        "uk": "Відведення плечей",
+        "en": "Shoulders abducting"
+      },
+      "activations": {
+        "AQ.muscles.deltoid.left": 0.6,
+        "AQ.muscles.deltoid.right": 0.6,
+        "FMA32544": 0.6,
+        "FMA32545": 0.6
+      }
+    },
+    {
+      "id": "knee-extend-right",
+      "names": {
+        "uk": "Розгинання правого коліна",
+        "en": "Right knee extending"
+      },
+      "activations": {
+        "FMA38928": 0.5,
+        "FMA38930": 0.5,
+        "FMA38932": 0.5,
+        "FMA38934": 0.5
+      }
+    },
+    {
+      "id": "tiptoe",
+      "names": {
+        "uk": "Підошвове згинання стоп",
+        "en": "Feet plantarflexing"
+      },
+      "activations": {
+        "AQ.muscles.gastrocnemius.left": 0.6,
+        "AQ.muscles.gastrocnemius.right": 0.6,
+        "FMA22558": 0.6,
+        "FMA22559": 0.6
+      }
+    },
+    {
+      "id": "head-extend",
+      "names": {
+        "uk": "Розгинання голови",
+        "en": "Head extending"
+      },
+      "activations": {
+        "FMA22728": 0.4,
+        "FMA22729": 0.4,
+        "FMA22876": 0.4,
+        "FMA22877": 0.4
+      }
+    }
+  ],
+  "missingMuscles": [
+    {
+      "id": "latissimus-dorsi",
+      "names": {
+        "uk": "найширший м'яз спини",
+        "la": "musculus latissimus dorsi",
+        "en": "latissimus dorsi"
+      },
+      "joints": [
+        "shoulder.",
+        "intervertebral.T",
+        "intervertebral.L"
+      ],
+      "movements": [
+        "extension",
+        "adduction",
+        "medial_rotation"
+      ]
+    },
+    {
+      "id": "multifidus",
+      "names": {
+        "uk": "багатороздільні м'язи",
+        "la": "musculi multifidi",
+        "en": "multifidus"
+      },
+      "joints": [
+        "intervertebral."
+      ],
+      "movements": [
+        "extension",
+        "rotation",
+        "lateral_flexion"
+      ]
+    },
+    {
+      "id": "masticatory",
+      "names": {
+        "uk": "жувальні м'язи",
+        "la": "musculi masticatorii",
+        "en": "muscles of mastication"
+      },
+      "joints": [
+        "temporomandibular"
+      ],
+      "movements": [
+        "elevation",
+        "protraction",
+        "retraction"
+      ]
+    },
+    {
+      "id": "longus-colli-right",
+      "names": {
+        "uk": "правий довгий м'яз шиї",
+        "la": "musculus longus colli dexter",
+        "en": "right longus colli"
+      },
+      "joints": [
+        "intervertebral.C",
+        "atlantoaxial"
+      ],
+      "movements": [
+        "flexion",
+        "lateral_flexion",
+        "rotation"
+      ]
+    },
+    {
+      "id": "dorsal-interossei-foot",
+      "names": {
+        "uk": "тильні міжкісткові м'язи стопи",
+        "la": "musculi interossei dorsales pedis",
+        "en": "dorsal interossei of the foot"
+      },
+      "joints": [
+        "metatarsophalangeal."
+      ],
+      "movements": [
+        "abduction",
+        "flexion"
+      ]
+    },
+    {
+      "id": "extensor-digitorum-brevis",
+      "names": {
+        "uk": "короткий розгинач пальців стопи",
+        "la": "musculus extensor digitorum brevis",
+        "en": "extensor digitorum brevis"
+      },
+      "joints": [
+        "metatarsophalangeal.",
+        "interphalangeal.proximal.foot."
+      ],
+      "movements": [
+        "extension"
+      ]
+    }
+  ]
+}

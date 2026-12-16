@@ -1,0 +1,2158 @@
+{
+  "schema": 1,
+  "verified": false,
+  "generatedBy": "tools/reference/build-lifecycle.mjs",
+  "description": {
+    "uk": "Наближені строки скостеніння, появи центрів і зрощення зон росту для навчальної моделі. Мінливість між людьми велика (роки); фахівець не перевіряв.",
+    "en": "Approximate ages of ossification, appearance of centres and growth-plate fusion for an educational model. Individual variation is large (years); not reviewed by a specialist."
+  },
+  "conventions": {
+    "ages": "years; negative = before birth (fetal week w from fertilisation: -(38 - w) / 52.18)",
+    "appearsYears": "age from which the structure (or centre) is shown as bone; before that it is cartilage",
+    "fusesYears": "[from, to]: open before \"from\", fusing in between, fused after \"to\"",
+    "ends": "primary epiphyses at the proximal or distal end of long bones (used by the growth-plate shader); optional \"structures\" limits an entry to some structures of the concept",
+    "apophyses": "other secondary centres (shown on the structure card only)",
+    "tissue": "bone | cartilage | disc | tooth; appearsYears is null for cartilage and discs that never ossify normally"
+  },
+  "sources": [
+    {
+      "id": "gray1918",
+      "citation": "Gray H. Anatomy of the Human Body. 20th ed., ed. W. H. Lewis. Philadelphia: Lea & Febiger, 1918. \"Ossification\" paragraphs of each bone; \"The Fontanelles\"; \"Eruption of the Teeth\".",
+      "url": "https://archive.org/details/anatomyofhumanbo1918gray",
+      "license": "public domain (1918)",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "note": "Full OCR text read; ages are those of early-20th-century dissection and tend to be later than modern radiological data."
+    },
+    {
+      "id": "scheuer2000",
+      "citation": "Scheuer L, Black S. Developmental Juvenile Osteology. London: Academic Press, 2000.",
+      "url": null,
+      "license": "copyrighted book; individual facts cited",
+      "verification": "from memory",
+      "note": "Not consulted during this work; values attributed to it are the author's recollection and must be checked against the book."
+    },
+    {
+      "id": "schaefer2009",
+      "citation": "Schaefer M, Black S, Scheuer L. Juvenile Osteology: A Laboratory and Field Manual. London: Academic Press, 2009.",
+      "url": null,
+      "license": "copyrighted book; individual facts cited",
+      "verification": "from memory",
+      "note": "Not consulted; recollection of the summary fusion charts. Must be checked."
+    },
+    {
+      "id": "greulich1959",
+      "citation": "Greulich WW, Pyle SI. Radiographic Atlas of Skeletal Development of the Hand and Wrist. 2nd ed. Stanford University Press, 1959.",
+      "url": null,
+      "license": "copyrighted book; individual facts cited",
+      "verification": "from memory",
+      "note": "Not consulted; carpal and hand appearance ages recalled. Must be checked."
+    },
+    {
+      "id": "vu2001",
+      "citation": "Vu HL, Panchal J, Parker EE, Levine NS, Francel P. The timing of physiologic closure of the metopic suture: a review of 159 patients using reconstructed 3D CT scans of the craniofacial region. J Craniofac Surg 2001;12(6):527–532. PMID 11711818.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11711818/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "quote": "The earliest evidence of metopic suture closure was at 3 months ... At 9 months of age, 100% (10/10) were closed."
+    },
+    {
+      "id": "teager2019",
+      "citation": "Teager SJ, Constantine S, Lottering N, Anderson PJ. Physiologic closure time of the metopic suture in South Australian infants from 3D CT scans. Childs Nerv Syst 2019;35(2):329–335. PMID 30218142.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30218142/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "The approximate range for physiologic fusion was found to be 3-19 months ... Complete suture fusion is expected by 19 months."
+    },
+    {
+      "id": "han2025",
+      "citation": "Han NA et al. Cranial suture closure in children on CT (1119 scans, 0–18 y). Childs Nerv Syst 2025;41(1):362. PMID 41254355.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41254355/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Most patients under age three had open sagittal sutures (99.3%), decreasing to 83% by age nine ... over 75% [metopic] closure rates by 21 months."
+    },
+    {
+      "id": "pindrik2014",
+      "citation": "Pindrik J, Ye X, Ji BG, Pendleton C, Ahn ES. Anterior fontanelle closure and size in full-term children based on head computed tomography. Clin Pediatr (Phila) 2014;53(12):1149–1157. PMID 24920348.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24920348/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "AFC frequency increased steadily from age 10 (16%) to 20 months (88%), reaching higher than 50% at age 16 months (53%). The AF was closed in 3% to 5% of infants at 5 to 6 months."
+    },
+    {
+      "id": "boran2018",
+      "citation": "Boran P, Oğuz F, Furman A, Sakarya S. Evaluation of fontanel size variation and closure time in children followed up from birth to 24 months. J Neurosurg Pediatr 2018;22(3):323–329. PMID 29856300.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29856300/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "The mean fontanel closure time was 9.7 ± 5.0 months (girls 10.3 ± 4.7 months, boys 9.2 ± 5.1 months)."
+    },
+    {
+      "id": "kirkpatrick2019",
+      "citation": "Kirkpatrick J, Bowie S, Mirjalili SA. Closure of the anterior and posterior fontanelle in the New Zealand population: a computed tomography study. J Paediatr Child Health 2019;55(5):588–593. PMID 30311284.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30311284/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "[posterior fontanelle] clinically unfused in 17% of the Māori/Pasifika group aged <1 month and in 7% of the 1-3-month-old group. No cases of posterior fontanelle non-fusion were identified in the NZ European population."
+    },
+    {
+      "id": "duc1986",
+      "citation": "Duc G, Largo RH. Anterior fontanel: size and closure in term and preterm infants. Pediatrics 1986;78(5):904–908. PMID 3763303.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3763303/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "quote": "Great variability of both fontanel size and age when fontanel closed was observed. There were no significant differences ... between the sexes."
+    },
+    {
+      "id": "dalilikajan2021",
+      "citation": "Dalili Kajan Z et al. Fusion patterns of the spheno-occipital synchondrosis in the age range of 9-22: a computed tomography analysis. Orthod Craniofac Res 2021;24(3):405–413. PMID 33306265.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33306265/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Open SOS could be observed until the age of 15 and 14 in males and females ... The earliest age of complete fusion was 12 in males and 13 in females ... it ends at the age of 17 in both sexes."
+    },
+    {
+      "id": "hisham2018",
+      "citation": "Hisham S, Flavel A, Abdullah N, Noor MHM, Franklin D. Quantification of spheno-occipital synchondrosis fusion in a contemporary Malaysian population. Forensic Sci Int 2018;284:78–84. PMID 29353220.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29353220/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "The mean (SD) age for complete fusion is 20.84 (2.84) years in males and 19.78 (3.35) years in females ... Complete fusion of the SOS was observed in all individuals above the age of 18 years."
+    },
+    {
+      "id": "vu2021",
+      "citation": "Vu GH, Xu W, Go BC, et al. Physiologic timeline of cranial-base suture and synchondrosis closure. Plast Reconstr Surg 2021;148(6):973e–982e. PMID 34705810.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34705810/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "spheno-occipital: 9 years and 17 years; anterior intraoccipital: 4 years and 10 years; posterior intraoccipital: 18 to 23 months and 4 years (fusion midpoint and completion)."
+    },
+    {
+      "id": "barszcz2021",
+      "citation": "Barszcz M, Woźniak K. Complete sagittal suture closure evaluation based on post mortem computed tomography. Leg Med (Tokyo) 2021;52:101907. PMID 34034066.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34034066/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "the earliest signs of suture closure occur in S4 on the inner side of the calvaria at a mean age of 50.48 years, but the youngest person with starting obliteration process was 13.37 years."
+    },
+    {
+      "id": "chawla2023",
+      "citation": "Chawla H et al. Cranial suture closure and age (autopsy study, 100 cases over 20 years). Cureus 2023;15(5):e39759. PMID 37398819.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37398819/",
+      "license": "open access (Cureus); licence not checked; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "the overall sagittal suture obliterates early followed by coronal sutures and then lambdoid sutures."
+    },
+    {
+      "id": "becker1986",
+      "citation": "Becker MJ. Mandibular symphysis (medial suture) closure in modern Homo sapiens: preliminary data from archaeological populations. Am J Phys Anthropol 1986;69(4):499–501. PMID 3521306.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3521306/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "fusion by 7-8 months of age, with a range from 6 to 9 months."
+    },
+    {
+      "id": "nystrom2003",
+      "citation": "Nyström M, Ranta H. Tooth formation and the mandibular symphysis during the first five postnatal months. J Forensic Sci 2003;48(2):373–378. PMID 12664997.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12664997/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "The mandibular halves were separated at birth. Complete fusion had occurred in the majority of infants aged four months."
+    },
+    {
+      "id": "kellinghaus2010",
+      "citation": "Kellinghaus M, Schulz R, Vieth V, Schmidt S, Schmeling A. Forensic age estimation in living subjects based on the ossification status of the medial clavicular epiphysis as revealed by thin-slice multidetector computed tomography. Int J Legal Med 2010;124(2):149–154. PMID 20013127.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20013127/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "quote": "stage 2 was first noted at age 14, in female individuals at age 13. Stage 3 was first achieved by male individuals at age 17, by female individuals at age 16. The occurrence of stage 4 was first found in both sexes at the age of 21 ... the earliest observation of stage 5 was at age 26."
+    },
+    {
+      "id": "franklin2015",
+      "citation": "Franklin D, Flavel A. CT evaluation of timing for ossification of the medial clavicular epiphysis in a contemporary Western Australian population. Int J Legal Med 2015;129(3):583–594. PMID 25398635.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25398635/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "transition from unfused to fusing is 20.60 (male) and 19.19 (female); transition from fusing to complete fusion is 21.92 (male) and 21.47 (female)."
+    },
+    {
+      "id": "ufuk2016",
+      "citation": "Ufuk F, Agladioglu K, Karabulut N. CT evaluation of medial clavicular epiphysis as a method of bone age determination in adolescents and young adults. Diagn Interv Radiol 2016;22(3):241–246. PMID 27015321.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27015321/",
+      "license": "open access (PMC4859740); facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Epiphyseal ossification center appeared from 11 to 21 years of age. Partial fusion occurred between 16 and 23 years of age."
+    },
+    {
+      "id": "kvist2021",
+      "citation": "Kvist O, Luiza Dallora A, Nilsson O, et al. A cross-sectional magnetic resonance imaging study of factors influencing growth plate closure in adolescents and young adults. Acta Paediatr 2021;110(4):1249–1256. PMID 33047349. Table 2.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33047349/",
+      "license": "CC BY-NC-ND 4.0 — non-commercial licence of the article text; only individual facts (percentages) are cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "full text (PMC7983983) read by a research sub-agent",
+      "quote": "Complete fusion occurs approximately 2 years earlier in girls than in boys ... occurs in an ascending order, from the foot to the wrist."
+    },
+    {
+      "id": "miyazaki2017",
+      "citation": "Miyazaki CS, Maranho DA, Agnollitto PM, Nogueira-Barbosa MH. Study of secondary ossification centers of the elbow in the Brazilian population. Acta Ortop Bras 2017;25(6):279–282. PMID 29375260. Table 1.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29375260/",
+      "license": "CC BY 4.0",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "full text (PMC5782864) read by a research sub-agent",
+      "quote": "appearance (girls/boys, mean ± SD, years): capitulum 1.26±0.45/1.36±0.36; radial head 5.52±1.60/6.19±1.27; medial epicondyle 5.75±1.60/8.21±1.36; trochlea 9.06±1.86/10.98±1.44; olecranon 8.60±1.40/10.59±0.87; lateral epicondyle 10.36±0.89/12.18±1.12. Fusion: capitulum 12.50±1.22/15.25±1.05; radial head 13.64±0.71/16.19±1.28; medial epicondyle 13.95±0.43/16.69±1.90; trochlea 12.75±1.20/15.32±1.01; olecranon 13.86±0.45/16.01±1.21; lateral epicondyle 13.33±0.55/15.82±1.23."
+    },
+    {
+      "id": "hassan2016",
+      "citation": "Hassan N, Noor F, Ahmad S, Fazili KM. Age of fusion of the distal radial and ulnar epiphyses from hand radiographs — a study in Kashmiri population. Sci Justice 2016;56(6):431–436. PMID 27914549.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27914549/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "starting of epiphyseal fusion in lower end of radius in male was observed at 15-16 years ... females ... 13-14 years ... completion ... in 100% males ... at 18-19 years and for 100% females ... 17-18 years."
+    },
+    {
+      "id": "banerjee1998",
+      "citation": "Banerjee KK, Agarwal BB. Estimation of age from epiphyseal union at the wrist and ankle joints in the capital city of India. Forensic Sci Int 1998;98(1-2):31–39. PMID 10036757.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10036757/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "wrist joint epiphyseal union is completed in all cases in the age group of 19-20 years in males and 18-19 years in females. In the ankle joint, 17-18 years ... in males and 16-17 years ... in females."
+    },
+    {
+      "id": "lopatin2024",
+      "citation": "Lopatin O, Barszcz M, Jurczak A, Woźniak KJ. Skeletal age assessment on postmortem CT (epiphyses of long bones). Forensic Sci Med Pathol 2024;20(2):518–533. PMID 37428292.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37428292/",
+      "license": "CC BY 4.0",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Beginning union at the proximal humeral epiphysis is completed before late puberty in both males and females (males 14–16 years old; females 13–15 years old)."
+    },
+    {
+      "id": "cardoso2008",
+      "citation": "Cardoso HFV. Age estimation of adolescent and young adult male and female skeletons II, epiphyseal union at the upper limb and scapular girdle in a modern Portuguese skeletal sample. Am J Phys Anthropol 2008;137(1):97–105. PMID 18553494.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18553494/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "the epiphyses of the elbow are the first to fuse at around 11 to 15 years ... medial clavicle fusing last, by the age of 25-27 ... females showing an advance ... of about 2 years in the upper limb."
+    },
+    {
+      "id": "sugawara2019",
+      "citation": "Sugawara R et al. Appearance of the ossific nucleus of the femoral head in Japanese infants. J Orthop Sci 2019;24(1):166–169. PMID 30245091.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30245091/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "The 50th percentile ... was 6 months in the DDH-/LA- and DDH-/LA + groups ... The 95th percentile was 12 months in all groups."
+    },
+    {
+      "id": "blythe2022",
+      "citation": "Blythe CS, Reynolds MS, Gregory LS. Quantifying the ossification and fusion of the calcaneal apophysis using computed tomography. J Anat 2022;241(2):484–499. PMID 35468228.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35468228/",
+      "license": "CC BY-NC-ND 4.0 — non-commercial; only individual facts are cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "quote": "The apophysis commenced ossification at a mean age of 5.2 years for females and 7.2 years for males ... Fusion ... commenced at a mean age of 11.18 years for females and 13.3 years for males, with the earliest age of complete fusion observed at 10 years for females and 14 years for males."
+    },
+    {
+      "id": "rossi2016",
+      "citation": "Rossi I, Rosenberg Z, Zember J. Normal skeletal development and imaging pitfalls of the calcaneal apophysis: MRI features. Skeletal Radiol 2016;45(4):483–493. PMID 26748646.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26748646/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "secondary ossification centers appeared ... in 100% of children by age 7 ... Apophyseal fusion began at 12 and was complete in 78% of 14≤15 year olds and in 88% of 15≤18 year olds."
+    },
+    {
+      "id": "desanctis2014",
+      "citation": "De Sanctis V et al. Hand X-ray in pediatric endocrinology: skeletal age assessment and beyond. Indian J Endocrinol Metab 2014;18(Suppl 1):S63–S71. PMID 25538880.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25538880/",
+      "license": "CC BY-NC-SA 3.0 — non-commercial; one sentence of fact cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Capitate and uncinate bones are the first to show ossification centers (2nd to 4th month) while the pisiform is the last (9–12th year)."
+    },
+    {
+      "id": "daneff2015",
+      "citation": "Daneff M et al. Bone age assessment with conventional ultrasound in infants (carpal bones). Pediatr Radiol 2015;45(7):1007–1015. PMID 25573244.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25573244/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Carpal bones (capitate and hamate) were the first to appear, as early as from the first 3 months of life ... Girls showed an earlier emergence."
+    },
+    {
+      "id": "lottering2017",
+      "citation": "Lottering N et al. Iliac crest ossification on CT (Australian sample). J Forensic Sci 2017;62(2):292–307. PMID 27885641.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27885641/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "complete fusion between 17.3-19.2 and 17.1-20.1 years in males and females."
+    },
+    {
+      "id": "ekizoglu2016",
+      "citation": "Ekizoglu O et al. Forensic age estimation via 3-T MRI / CT of the iliac crest apophysis (380 patients). Int J Legal Med 2016;130(4):1101–1107. PMID 26914804.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26914804/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "stage 2 was first seen in 12 years of age and stage 3 in those 14 years of age in both sexes ... Stage 4 was first seen in 17 years of both sexes."
+    },
+    {
+      "id": "hoppenfeld2004",
+      "citation": "Hoppenfeld S, Lonner B, Murthy V, Gu Y. The rib epiphysis and other growth centers as indicators of the end of spinal growth. Spine 2004;29(1):47–50. PMID 14699275.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14699275/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "The iliac apophysis capped (Risser 4) at a mean age of 14.9 years for girls and 16.0 years in boys."
+    },
+    {
+      "id": "parvaresh2018",
+      "citation": "Parvaresh KC, Pennock AT, Bomar JD, Wenger DR, Upasani VV. Analysis of acetabular ossification from the triradiate cartilage and secondary centers. J Pediatr Orthop 2018;38(3):e145–e150. PMID 29309383.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29309383/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "quote": "The median age of closure of the ... TRC (14.5 females, 14.3 males). Closure occurs earlier in females than males."
+    },
+    {
+      "id": "gregory2019",
+      "citation": "Gregory LS, Jones LV, Amorosi NM. Ischiopubic synchondrosis fusion on CT. Clin Anat 2019;32(6):851–859. PMID 30701593.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30701593/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "fusion ... observed between the ages of 4 and 9 years in females and 7 and 13 years for males."
+    },
+    {
+      "id": "ishizuka2025",
+      "citation": "Ishizuka K et al. Age-specific normative values of sacral development and fusion. BMC Musculoskelet Disord 2025;26(1):351. PMID 40211180.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40211180/",
+      "license": "CC BY-NC-ND 4.0 — non-commercial; only individual facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Bony fusion of the sacral bodies of S1/S2 was slowest, with 80% of patients achieving bony fusion at 28.7 and 24.6 years of age for men and women ... In the lateral mass, bony fusion progresses rapidly after the age of 10 years and is completed around 15 years of age."
+    },
+    {
+      "id": "woo2018",
+      "citation": "Woo TD et al. Ring apophyses of the cervical spine on CT. Skeletal Radiol 2018;47(9):1221–1228. PMID 29497774.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29497774/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "apophyses were otherwise rarely seen before the age of 6. All apophyses were present from age 14, and the superior apophyses fused by the age of 18, although unfused inferior apophyses were still seen in the 20-year age group."
+    },
+    {
+      "id": "cardoso2011",
+      "citation": "Cardoso HFV, Ríos L. Age estimation from stages of epiphyseal union in the presacral vertebrae. Am J Phys Anthropol 2011;144(2):238–247. PMID 20872802.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20872802/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Partial union of epiphyses was observed from 11 to 27 years of age ... There were no statistically significant sex differences."
+    },
+    {
+      "id": "karwacki2012",
+      "citation": "Karwacki GM, Schneider JF. Normal ossification patterns of atlas and axis: a CT study. AJNR Am J Neuroradiol 2012;33(10):1882–1887. PMID 22576894.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22576894/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Subdental and neurocentral synchondroses closed simultaneously after 9 years (range 7-9.5 years). Apicodental synchondrosis and chondrum terminale were completely ossified after 10.5 years (range 5.5-13.5 years) ... Posterior midline synchondrosis of the atlas closed after 4 years (range 2-13 years)."
+    },
+    {
+      "id": "schlosser2013",
+      "citation": "Schlösser TP et al. Natural sagittal spino-pelvic alignment / neurocentral synchondrosis closure on CT. Spine J 2013;13(7):756–763. PMID 23830300.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23830300/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Closure ... first observed in the lumbar spine, then in the high thoracic spine, and finally in the mid- and low thoracic spine."
+    },
+    {
+      "id": "cui2022",
+      "citation": "Cui X, Li RG, Ma DT. A safe area for sternal puncture in children: an MSCT study based on sternal development. Surg Radiol Anat 2022;44(1):105–115. PMID 34748048.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34748048/",
+      "license": "PMC open-access subset; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "full text (PMC8573577) read by a research sub-agent",
+      "quote": "The mesosternum was fused completely ... in 93 cases (15.5%), with the earliest age of 6 years and 7 months ... 302 cases (50.3%) with the oldest age of 19 years and 5 months without sternal fusion ... The xiphoid process was not ossified in 258 cases (43%)."
+    },
+    {
+      "id": "vandam2026",
+      "citation": "van Dam VS et al. Costal cartilage calcification on chest CT by age and sex (662 adults, ribs 5–8). Facial Plast Surg 2026;42(4):496–501. PMID 41145129. Table 1.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41145129/",
+      "license": "CC BY 4.0",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "full text (PMC13364260) read by a research sub-agent",
+      "quote": "prevalence (18–30/31–40/41–50/51–60/61–70/>70): males 64.0/79.0/93.9/100/98.1/100 %; females 82.3/76.1/95.9/98.0/99.2/100 %."
+    },
+    {
+      "id": "brinjikji2015",
+      "citation": "Brinjikji W, Luetmer PH, Comstock B, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR Am J Neuroradiol 2015;36(4):811–816. PMID 25430861.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25430861/",
+      "license": "open access (PMC4464797), no CC licence shown; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "disk degeneration ... increased from 37% of 20-year-old individuals to 96% of 80-year-old individuals ... Disk bulge prevalence increased from 30% ... to 84%."
+    },
+    {
+      "id": "sindelarova2017",
+      "citation": "Šindelářová R, Žáková L, Broukal Z. Standards for permanent tooth emergence in Czech children. BMC Oral Health 2017;17(1):140. PMID 29187175. Table 1, right side, medians and 5th–95th percentiles by sex.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5708178/",
+      "license": "CC BY 4.0 (data CC0)",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "Table 1 read from the PMC full text (E-utilities)"
+    },
+    {
+      "id": "ada2012",
+      "citation": "American Dental Association. Permanent Tooth Development (eruption chart), 2012. MouthHealthy.org \"Eruption Charts\".",
+      "url": "https://www.mouthhealthy.org/all-topics-a-z/eruption-charts",
+      "license": "© 2012 American Dental Association, All Rights Reserved — used only as a cross-check, no values copied into the data",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "chart PDF read by a research sub-agent"
+    },
+    {
+      "id": "cardoso2014",
+      "citation": "Cardoso HFV, Pereira V, Rios L. Chronology of fusion of the primary and secondary ossification centers in the human sacrum and age estimation in child and adolescent skeletons. Am J Phys Anthropol 2014;153(2):214–225. PMID 24227049.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24227049/",
+      "license": "copyrighted; facts cited",
+      "verification": "checked",
+      "accessed": "2026-12-14",
+      "checkedVia": "abstract retrieved through NCBI E-utilities by a research sub-agent; key numbers spot-checked by the author of this file",
+      "quote": "Partial union of primary centers ... from 1 to 8 years ... partial union of secondary centers ... from 15 to 21 years."
+    }
+  ],
+  "concepts": [
+    {
+      "concept": "frontal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Права половина лобової кістки", "en": "Right half of the frontal bone" }
+          },
+          {
+            "names": { "uk": "Ліва половина лобової кістки", "en": "Left half of the frontal bone" }
+          }
+        ],
+        "fusesYears": { "male": [0.25, 1.6], "female": [0.25, 1.6] },
+        "sources": ["vu2001", "teager2019", "han2025"]
+      },
+      "notes": {
+        "uk": "При народженні дві половини, розділені лобовим (метопічним) швом. Шов закривається з 3 до 9–19 місяців (КТ); Gray 1918 — «зазвичай до 8 років», іноді лишається на все життя.",
+        "en": "Two halves at birth separated by the frontal (metopic) suture, which closes between 3 and 9–19 months on CT; Gray 1918 says \"usually by the eighth year\", occasionally persisting for life."
+      },
+      "sources": ["gray1918", "vu2001", "teager2019", "han2025"]
+    },
+    {
+      "concept": "parietal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Скостеніває в мембрані з одного центру (8-й тиждень). Кути кістки при народженні не скостенілі — це тім'ячка. Шви з сусідніми кістками закриваються в дорослому віці, дуже мінливо (див. skull.sutures).",
+        "en": "Ossifies in membrane from one centre (8th week). Its angles are unossified at birth — the fontanelles. Sutures close in adulthood, very variably (see skull.sutures)."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "occipital",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Луска", "en": "Squama" }
+          },
+          {
+            "names": { "uk": "Права бічна (виросткова) частина", "en": "Right lateral (condylar) part" }
+          },
+          {
+            "names": { "uk": "Ліва бічна (виросткова) частина", "en": "Left lateral (condylar) part" }
+          },
+          {
+            "names": { "uk": "Основна частина", "en": "Basilar part" }
+          }
+        ],
+        "stages": [
+          {
+            "names": {
+              "uk": "Луска з бічними частинами (заднє внутрішньопотиличне з'єднання)",
+              "en": "Squama with lateral parts (posterior intraoccipital synchondrosis)"
+            },
+            "fusesYears": { "male": [1.5, 4], "female": [1.5, 4] },
+            "sources": ["vu2021", "gray1918"]
+          },
+          {
+            "names": {
+              "uk": "Бічні частини з основною (переднє внутрішньопотиличне з'єднання)",
+              "en": "Lateral parts with basilar part (anterior intraoccipital synchondrosis)"
+            },
+            "fusesYears": { "male": [4, 10], "female": [4, 10] },
+            "sources": ["vu2021", "gray1918"]
+          }
+        ],
+        "fusesYears": { "male": [4, 10], "female": [4, 10] }
+      },
+      "notes": {
+        "uk": "При народженні чотири частини. Gray 1918: луска й бічні частини зростаються близько 4 років, уся кістка цілісна близько 6 років; КТ (Vu 2021) — завершення до 4 і 10 років. Зрощення з клиноподібною кісткою — у skull.synchondroses.",
+        "en": "Four parts at birth. Gray 1918: squama and lateral parts unite about 4 y, a single bone about 6 y; CT (Vu 2021) gives completion by 4 and 10 y. Fusion with the sphenoid is in skull.synchondroses."
+      },
+      "sources": ["gray1918", "vu2021"]
+    },
+    {
+      "concept": "sphenoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.56, "female": -0.56 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Тіло з малими крилами", "en": "Body with lesser wings" }
+          },
+          {
+            "names": { "uk": "Праве велике крило з крилоподібним відростком", "en": "Right greater wing with pterygoid process" }
+          },
+          {
+            "names": { "uk": "Ліве велике крило з крилоподібним відростком", "en": "Left greater wing with pterygoid process" }
+          }
+        ],
+        "fusesYears": { "male": [0, 1], "female": [0, 1] },
+        "sources": ["gray1918"]
+      },
+      "notes": {
+        "uk": "При народженні три частини; великі крила зростаються з тілом протягом першого року (Gray 1918). Клиноподібна пазуха досягає повного розміру після статевого дозрівання.",
+        "en": "Three parts at birth; the greater wings unite with the body during the first year (Gray 1918). The sphenoidal sinus reaches full size after puberty."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "ethmoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.38, "female": -0.38 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Перпендикулярна пластинка з півнячим гребенем", "en": "Perpendicular plate with crista galli" }
+          },
+          {
+            "names": { "uk": "Правий лабіринт", "en": "Right labyrinth" }
+          },
+          {
+            "names": { "uk": "Лівий лабіринт", "en": "Left labyrinth" }
+          }
+        ],
+        "fusesYears": { "male": [1, 2], "female": [1, 2] },
+        "sources": ["gray1918"]
+      },
+      "notes": {
+        "uk": "При народженні скостенілі лише лабіринти; перпендикулярна пластинка скостеніває протягом першого року й зростається з лабіринтами на початку другого (Gray 1918). Модель показує цілу кістку — це спрощення.",
+        "en": "At birth only the labyrinths are ossified; the perpendicular plate ossifies during the first year and joins them early in the second (Gray 1918). The model shows the whole bone — a simplification."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "temporal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Луска", "en": "Squama" }
+          },
+          {
+            "names": { "uk": "Кам'янисто-соскоподібна частина", "en": "Petromastoid part" }
+          },
+          {
+            "names": { "uk": "Барабанне кільце", "en": "Tympanic ring" }
+          }
+        ],
+        "fusesYears": { "male": [0, 1], "female": [0, 1] },
+        "sources": ["gray1918"]
+      },
+      "notes": {
+        "uk": "Барабанне кільце зростається з лускою перед народженням, кам'янисто-соскоподібна частина — протягом першого року (Gray 1918). Соскоподібний відросток формується після 2 років; шилоподібний відросток зростається після статевого дозрівання або ніколи.",
+        "en": "The tympanic ring joins the squama before birth, the petromastoid part during the first year (Gray 1918). The mastoid process forms after 2 years; the styloid process unites after puberty or never."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "mandible",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.61, "female": -0.61 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Права половина", "en": "Right half" }
+          },
+          {
+            "names": { "uk": "Ліва половина", "en": "Left half" }
+          }
+        ],
+        "fusesYears": { "male": [0.3, 0.75], "female": [0.3, 0.75] },
+        "sources": ["becker1986", "nystrom2003", "gray1918"]
+      },
+      "notes": {
+        "uk": "Дві половини, з'єднані волокнистим симфізом; кісткове зрощення в 4–9 місяців (Becker 1986: 6–9 міс.; Nyström 2003: у більшості до 4 міс.; Gray 1918: протягом першого року). Форма щелепи сильно змінюється з прорізуванням зубів і в старості після їх втрати — у моделі цього немає.",
+        "en": "Two halves joined by a fibrous symphysis; bony union at 4–9 months (Becker 1986: 6–9 mo; Nyström 2003: most by 4 mo; Gray 1918: during the first year). The jaw shape changes greatly with tooth eruption and after tooth loss in old age — not modelled."
+      },
+      "sources": ["becker1986", "nystrom2003", "gray1918"]
+    },
+    {
+      "concept": "maxilla",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.61, "female": -0.61 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Скостеніває в мембрані з двох центрів (власне щелепа й міжщелепна кістка), які зростаються на 3-му місяці; шов на піднебінні лишається майже до середнього віку (Gray 1918). Пазуха досягає повного розміру після зміни зубів.",
+        "en": "Ossifies in membrane from two centres (maxilla proper and premaxilla) that unite in the 3rd month; the suture on the palate persists nearly to middle age (Gray 1918). The sinus reaches full size after the second dentition."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "zygomatic",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Скостеніває близько 8-го тижня; частини зростаються до 5-го місяця внутрішньоутробного життя (Gray 1918).",
+        "en": "Ossifies about the 8th week; its parts fuse by the 5th fetal month (Gray 1918)."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "nasal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.56, "female": -0.56 },
+      "ends": [],
+      "fusion": null,
+      "notes": { "uk": "Один центр на початку 3-го місяця (Gray 1918).", "en": "One centre at the beginning of the 3rd month (Gray 1918)." },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "lacrimal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.5, "female": -0.5 },
+      "ends": [],
+      "fusion": null,
+      "notes": { "uk": "Один центр близько 12-го тижня (Gray 1918).", "en": "One centre about the 12th week (Gray 1918)." },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "palatine",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.59, "female": -0.59 },
+      "ends": [],
+      "fusion": null,
+      "notes": { "uk": "Один центр на 6–8-му тижні (Gray 1918).", "en": "One centre in the 6th–8th week (Gray 1918)." },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "inferior_nasal_concha",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.34, "female": -0.34 },
+      "ends": [],
+      "fusion": null,
+      "notes": { "uk": "Один центр близько 5-го місяця (Gray 1918).", "en": "One centre about the 5th fetal month (Gray 1918)." },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "vomer",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Два центри на 8-му тижні; пластинки зростаються поступово, майже повністю до статевого дозрівання (Gray 1918).",
+        "en": "Two centres in the 8th week; the lamellae unite gradually, almost completely by puberty (Gray 1918)."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "hyoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.1, "female": 0.1 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Великі ріжки скостенівають наприкінці внутрішньоутробного життя, тіло — невдовзі після народження, малі ріжки — на 1–2-му році (Gray 1918). Зрощення великих ріжок із тілом мінливе: у середньому віці або ніколи (з пам'яті, Scheuer & Black). Модель показує цілу кістку.",
+        "en": "Greater horns ossify at the end of fetal life, the body shortly after birth, the lesser horns in the 1st–2nd year (Gray 1918). Fusion of the greater horns with the body is variable — middle age or never (from memory, Scheuer & Black). The model shows one piece."
+      },
+      "sources": ["gray1918", "scheuer2000"]
+    },
+    {
+      "concept": "incisor",
+      "tissue": "tooth",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.5, "female": 0.5 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Постійні різці. appearsYears — початок звапнення коронки постійного зуба в щелепі (Gray 1918), не прорізування; строки прорізування — у розділі teeth. Молочні зуби в моделі відсутні.",
+        "en": "Permanent incisors. appearsYears is the start of crown calcification of the permanent tooth inside the jaw (Gray 1918), not eruption; eruption ages are in the teeth section. Deciduous teeth are not modelled."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "canine",
+      "tissue": "tooth",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.5, "female": 0.5 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Постійні ікла. appearsYears — початок звапнення коронки постійного зуба в щелепі (Gray 1918), не прорізування; строки прорізування — у розділі teeth. Молочні зуби в моделі відсутні.",
+        "en": "Permanent canines. appearsYears is the start of crown calcification of the permanent tooth inside the jaw (Gray 1918), not eruption; eruption ages are in the teeth section. Deciduous teeth are not modelled."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "premolar",
+      "tissue": "tooth",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 2, "female": 2 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Постійні премоляри (заміщують молочні моляри). appearsYears — початок звапнення коронки постійного зуба в щелепі (Gray 1918), не прорізування; строки прорізування — у розділі teeth. Молочні зуби в моделі відсутні.",
+        "en": "Permanent premolars (they replace the deciduous molars). appearsYears is the start of crown calcification of the permanent tooth inside the jaw (Gray 1918), not eruption; eruption ages are in the teeth section. Deciduous teeth are not modelled."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "molar",
+      "tissue": "tooth",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.1, "female": 0.1 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Постійні моляри: перший починає звапнюватися невдовзі після народження, другий — наприкінці 2-го року. Третіх молярів (зубів мудрості) у моделі немає. appearsYears — початок звапнення коронки постійного зуба в щелепі (Gray 1918), не прорізування; строки прорізування — у розділі teeth. Молочні зуби в моделі відсутні.",
+        "en": "Permanent molars: the first starts to calcify soon after birth, the second at the end of the 2nd year. Third molars are not in the model. appearsYears is the start of crown calcification of the permanent tooth inside the jaw (Gray 1918), not eruption; eruption ages are in the teeth section. Deciduous teeth are not modelled."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "atlas",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.59, "female": -0.59 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Передня дуга", "en": "Anterior arch" }
+          },
+          {
+            "names": { "uk": "Права бічна маса з половиною задньої дуги", "en": "Right lateral mass with half of the posterior arch" }
+          },
+          {
+            "names": { "uk": "Ліва бічна маса з половиною задньої дуги", "en": "Left lateral mass with half of the posterior arch" }
+          }
+        ],
+        "stages": [
+          {
+            "names": { "uk": "Задня дуга посередині", "en": "Posterior arch in the midline" },
+            "fusesYears": { "male": [2, 4], "female": [2, 4] },
+            "sources": ["karwacki2012", "gray1918"]
+          },
+          {
+            "names": { "uk": "Передня дуга з бічними масами", "en": "Anterior arch with the lateral masses" },
+            "fusesYears": { "male": [6, 8], "female": [6, 8] },
+            "sources": ["gray1918"]
+          }
+        ],
+        "fusesYears": { "male": [4, 8], "female": [4, 8] }
+      },
+      "notes": {
+        "uk": "При народженні передня дуга хрящова; її центр з'являється наприкінці 1-го року (Gray 1918). Задня дуга закривається після 4 років (діапазон 2–13, КТ Karwacki 2012), передня з'єднується з бічними масами в 6–8 років (Gray 1918).",
+        "en": "At birth the anterior arch is cartilage; its centre appears at the end of the 1st year (Gray 1918). The posterior arch closes after 4 y (range 2–13, CT Karwacki 2012); the anterior arch joins the lateral masses at 6–8 y (Gray 1918)."
+      },
+      "sources": ["gray1918", "karwacki2012"]
+    },
+    {
+      "concept": "axis",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Тіло", "en": "Body" }
+          },
+          {
+            "names": { "uk": "Зуб", "en": "Dens" }
+          },
+          {
+            "names": { "uk": "Права половина дуги", "en": "Right half of the arch" }
+          },
+          {
+            "names": { "uk": "Ліва половина дуги", "en": "Left half of the arch" }
+          },
+          {
+            "names": { "uk": "Верхівка зуба (кінцева кісточка)", "en": "Tip of the dens (ossiculum terminale)" }
+          }
+        ],
+        "stages": [
+          {
+            "names": {
+              "uk": "Зуб із тілом і дуга з тілом (піддентальний і нейроцентральні хрящі)",
+              "en": "Dens to body and arch to body (subdental and neurocentral synchondroses)"
+            },
+            "fusesYears": { "male": [7, 9.5], "female": [7, 9.5] },
+            "sources": ["karwacki2012"]
+          },
+          {
+            "names": { "uk": "Верхівка зуба", "en": "Tip of the dens" },
+            "fusesYears": { "male": [5.5, 13.5], "female": [5.5, 13.5] },
+            "sources": ["karwacki2012", "gray1918"]
+          }
+        ],
+        "fusesYears": { "male": [7, 11], "female": [7, 11] }
+      },
+      "notes": {
+        "uk": "КТ (Karwacki 2012): піддентальний і нейроцентральні хрящі закриваються після 9 років (7–9,5), верхівка зуба скостеніває до 10,5 року (5,5–13,5). Gray 1918: центр верхівки з'являється на 2-му році й зростається близько 12 років.",
+        "en": "CT (Karwacki 2012): subdental and neurocentral synchondroses close after 9 y (7–9.5); the tip of the dens is ossified by 10.5 y (5.5–13.5). Gray 1918: the tip centre appears in the 2nd year and joins about 12 y."
+      },
+      "sources": ["karwacki2012", "gray1918"]
+    },
+    {
+      "concept": "cervical_vertebra",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "ring",
+          "names": { "uk": "Кільцеві апофізи тіла та верхівки відростків", "en": "Ring apophyses and process tips" },
+          "appearsYears": { "male": 10, "female": 10 },
+          "fusesYears": { "male": [14, 25], "female": [14, 25] },
+          "sources": ["woo2018", "cardoso2011", "gray1918"]
+        }
+      ],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Тіло (центр)", "en": "Centrum" }
+          },
+          {
+            "names": { "uk": "Ліва половина дуги", "en": "Left half of the arch" }
+          },
+          {
+            "names": { "uk": "Права половина дуги", "en": "Right half of the arch" }
+          }
+        ],
+        "stages": [
+          {
+            "names": { "uk": "Половини дуги зростаються ззаду", "en": "Arch halves unite posteriorly" },
+            "fusesYears": { "male": [0.5, 2], "female": [0.5, 2] },
+            "sources": ["gray1918"]
+          },
+          {
+            "names": { "uk": "Нейроцентральні хрящі: дуга з тілом", "en": "Neurocentral synchondroses: arch to body" },
+            "fusesYears": { "male": [2, 4], "female": [2, 4] },
+            "sources": ["gray1918", "schlosser2013"]
+          }
+        ],
+        "fusesYears": { "male": [2, 4], "female": [2, 4] }
+      },
+      "notes": {
+        "uk": "Шийні хребці C3–C7: при народженні три кісткові частини (тіло й дві половини дуги). Кільцеві апофізи з'являються з ~6–14 років і зростаються до 18–25 років; статевої різниці не знайдено (Cardoso 2011). Gray 1918: нейроцентральне зрощення у верхніх шийних ~3 роки, у нижніх поперекових до 6 років; КТ Schlösser 2013 — першими закриваються поперекові. Вік появи апофізів (10) — середина проміжку 6–14 років.",
+        "en": "Cervical vertebrae C3–C7: three ossified parts at birth (body and two arch halves). Ring apophyses appear from ~6–14 y and fuse by 18–25 y, without a sex difference (Cardoso 2011). Gray 1918: neurocentral union ~3 y in the upper cervical and up to 6 y in the lower lumbar vertebrae; on CT (Schlösser 2013) lumbar ones close first. Appearance age 10 is the middle of the 6–14 y span."
+      },
+      "sources": ["gray1918", "schlosser2013", "woo2018", "cardoso2011"]
+    },
+    {
+      "concept": "thoracic_vertebra",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "ring",
+          "names": { "uk": "Кільцеві апофізи тіла та верхівки відростків", "en": "Ring apophyses and process tips" },
+          "appearsYears": { "male": 10, "female": 10 },
+          "fusesYears": { "male": [14, 25], "female": [14, 25] },
+          "sources": ["woo2018", "cardoso2011", "gray1918"]
+        }
+      ],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Тіло (центр)", "en": "Centrum" }
+          },
+          {
+            "names": { "uk": "Ліва половина дуги", "en": "Left half of the arch" }
+          },
+          {
+            "names": { "uk": "Права половина дуги", "en": "Right half of the arch" }
+          }
+        ],
+        "stages": [
+          {
+            "names": { "uk": "Половини дуги зростаються ззаду", "en": "Arch halves unite posteriorly" },
+            "fusesYears": { "male": [0.5, 2], "female": [0.5, 2] },
+            "sources": ["gray1918"]
+          },
+          {
+            "names": { "uk": "Нейроцентральні хрящі: дуга з тілом", "en": "Neurocentral synchondroses: arch to body" },
+            "fusesYears": { "male": [3, 6], "female": [3, 6] },
+            "sources": ["gray1918", "schlosser2013"]
+          }
+        ],
+        "fusesYears": { "male": [3, 6], "female": [3, 6] }
+      },
+      "notes": {
+        "uk": "Грудні хребці: при народженні три кісткові частини (тіло й дві половини дуги). Кільцеві апофізи з'являються з ~6–14 років і зростаються до 18–25 років; статевої різниці не знайдено (Cardoso 2011). Gray 1918: нейроцентральне зрощення у верхніх шийних ~3 роки, у нижніх поперекових до 6 років; КТ Schlösser 2013 — першими закриваються поперекові. Вік появи апофізів (10) — середина проміжку 6–14 років.",
+        "en": "Thoracic vertebrae: three ossified parts at birth (body and two arch halves). Ring apophyses appear from ~6–14 y and fuse by 18–25 y, without a sex difference (Cardoso 2011). Gray 1918: neurocentral union ~3 y in the upper cervical and up to 6 y in the lower lumbar vertebrae; on CT (Schlösser 2013) lumbar ones close first. Appearance age 10 is the middle of the 6–14 y span."
+      },
+      "sources": ["gray1918", "schlosser2013", "woo2018", "cardoso2011"]
+    },
+    {
+      "concept": "lumbar_vertebra",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "ring",
+          "names": { "uk": "Кільцеві апофізи тіла та верхівки відростків", "en": "Ring apophyses and process tips" },
+          "appearsYears": { "male": 10, "female": 10 },
+          "fusesYears": { "male": [14, 25], "female": [14, 25] },
+          "sources": ["woo2018", "cardoso2011", "gray1918"]
+        }
+      ],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Тіло (центр)", "en": "Centrum" }
+          },
+          {
+            "names": { "uk": "Ліва половина дуги", "en": "Left half of the arch" }
+          },
+          {
+            "names": { "uk": "Права половина дуги", "en": "Right half of the arch" }
+          }
+        ],
+        "stages": [
+          {
+            "names": { "uk": "Половини дуги зростаються ззаду", "en": "Arch halves unite posteriorly" },
+            "fusesYears": { "male": [0.5, 2], "female": [0.5, 2] },
+            "sources": ["gray1918"]
+          },
+          {
+            "names": { "uk": "Нейроцентральні хрящі: дуга з тілом", "en": "Neurocentral synchondroses: arch to body" },
+            "fusesYears": { "male": [3, 6], "female": [3, 6] },
+            "sources": ["gray1918", "schlosser2013"]
+          }
+        ],
+        "fusesYears": { "male": [3, 6], "female": [3, 6] }
+      },
+      "notes": {
+        "uk": "Поперекові хребці: при народженні три кісткові частини (тіло й дві половини дуги). Кільцеві апофізи з'являються з ~6–14 років і зростаються до 18–25 років; статевої різниці не знайдено (Cardoso 2011). Gray 1918: нейроцентральне зрощення у верхніх шийних ~3 роки, у нижніх поперекових до 6 років; КТ Schlösser 2013 — першими закриваються поперекові. Вік появи апофізів (10) — середина проміжку 6–14 років.",
+        "en": "Lumbar vertebrae: three ossified parts at birth (body and two arch halves). Ring apophyses appear from ~6–14 y and fuse by 18–25 y, without a sex difference (Cardoso 2011). Gray 1918: neurocentral union ~3 y in the upper cervical and up to 6 y in the lower lumbar vertebrae; on CT (Schlösser 2013) lumbar ones close first. Appearance age 10 is the middle of the 6–14 y span."
+      },
+      "sources": ["gray1918", "schlosser2013", "woo2018", "cardoso2011"]
+    },
+    {
+      "concept": "sacrum",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.56, "female": -0.56 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Крижовий хребець S1", "en": "Sacral vertebra S1" }
+          },
+          {
+            "names": { "uk": "Крижовий хребець S2", "en": "Sacral vertebra S2" }
+          },
+          {
+            "names": { "uk": "Крижовий хребець S3", "en": "Sacral vertebra S3" }
+          },
+          {
+            "names": { "uk": "Крижовий хребець S4", "en": "Sacral vertebra S4" }
+          },
+          {
+            "names": { "uk": "Крижовий хребець S5", "en": "Sacral vertebra S5" }
+          }
+        ],
+        "stages": [
+          {
+            "names": { "uk": "Дуги з тілами", "en": "Arches with bodies" },
+            "fusesYears": { "male": [2, 6], "female": [2, 6] },
+            "sources": ["gray1918", "cardoso2014"]
+          },
+          {
+            "names": { "uk": "Бічні маси (реберні елементи)", "en": "Lateral masses (costal elements)" },
+            "fusesYears": { "male": [10, 15], "female": [10, 15] },
+            "sources": ["ishizuka2025"]
+          },
+          {
+            "names": { "uk": "Тіла хребців між собою (останнім — S1/S2)", "en": "Vertebral bodies with each other (S1/S2 last)" },
+            "fusesYears": { "male": [18, 29], "female": [18, 25] },
+            "sources": ["ishizuka2025", "gray1918"]
+          }
+        ],
+        "fusesYears": { "male": [18, 29], "female": [18, 25] }
+      },
+      "notes": {
+        "uk": "Утворюється з п'яти хребців. Gray 1918: нижні сегменти з'єднуються кісткою близько 18 років, усі — між 25 і 30. МРТ/КТ (Ishizuka 2025): S1/S2 зрощені у 80 % лише до 28,7 року в чоловіків і 24,6 року в жінок; у частини людей S1/S2 не зростається ніколи. Куприк у моделі відсутній.",
+        "en": "Formed from five vertebrae. Gray 1918: the lowest segments unite about 18 y, all between 25 and 30. Imaging (Ishizuka 2025): S1/S2 fused in 80 % only by 28.7 y in men and 24.6 y in women; in some people S1/S2 never fuses. The coccyx is not in the model."
+      },
+      "sources": ["gray1918", "ishizuka2025"]
+    },
+    {
+      "concept": "disc",
+      "tissue": "disc",
+      "ossifiedAtBirth": false,
+      "appearsYears": null,
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Волокнисто-хрящові диски є від народження. З віком драглисте ядро втрачає воду, диск нижчає: у людей без скарг ознаки дегенерації на МРТ є в 37 % у 20 років і в 96 % у 80 років, випинання — у 30 % і 84 % (Brinjikji 2015). Зниження дисків — частина втрати зросту в старості (growth.json).",
+        "en": "Fibrocartilaginous discs are present from birth. With age the nucleus loses water and the disc narrows: in people without symptoms MRI signs of degeneration are found in 37 % at 20 y and 96 % at 80 y, bulges in 30 % and 84 % (Brinjikji 2015). Disc narrowing is part of the height loss in old age (growth.json)."
+      },
+      "sources": ["brinjikji2015"]
+    },
+    {
+      "concept": "true_rib",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "head",
+          "names": { "uk": "Епіфіз головки ребра", "en": "Epiphysis of the head of the rib" },
+          "appearsYears": { "male": 16, "female": 16 },
+          "fusesYears": { "male": [18, 25], "female": [18, 25] },
+          "sources": ["gray1918"]
+        },
+        {
+          "id": "tubercle",
+          "names": { "uk": "Епіфіз горбка ребра", "en": "Epiphysis of the tubercle" },
+          "appearsYears": { "male": 16, "female": 16 },
+          "fusesYears": { "male": [18, 25], "female": [18, 25] },
+          "sources": ["gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Справжні ребра I–VII: тіло скостеніває з кінця 2-го місяця внутрішньоутробного життя. Gray 1918: епіфізи головки й горбка з'являються в 16–20 років і зростаються близько 25 років. Сучасних перевірених даних про статеву різницю не знайдено.",
+        "en": "True ribs I–VII: the shaft ossifies from the end of the 2nd fetal month. Gray 1918: epiphyses of the head and tubercle appear at 16–20 y and unite about 25 y. No verified modern sex-specific data found."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "false_rib",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "head",
+          "names": { "uk": "Епіфіз головки ребра", "en": "Epiphysis of the head of the rib" },
+          "appearsYears": { "male": 16, "female": 16 },
+          "fusesYears": { "male": [18, 25], "female": [18, 25] },
+          "sources": ["gray1918"]
+        },
+        {
+          "id": "tubercle",
+          "names": { "uk": "Епіфіз горбка ребра", "en": "Epiphysis of the tubercle" },
+          "appearsYears": { "male": 16, "female": 16 },
+          "fusesYears": { "male": [18, 25], "female": [18, 25] },
+          "sources": ["gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Несправжні ребра VIII–X: тіло скостеніває з кінця 2-го місяця внутрішньоутробного життя. Gray 1918: епіфізи головки й горбка з'являються в 16–20 років і зростаються близько 25 років. Сучасних перевірених даних про статеву різницю не знайдено.",
+        "en": "False ribs VIII–X: the shaft ossifies from the end of the 2nd fetal month. Gray 1918: epiphyses of the head and tubercle appear at 16–20 y and unite about 25 y. No verified modern sex-specific data found."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "floating_rib",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "head",
+          "names": { "uk": "Епіфіз головки ребра", "en": "Epiphysis of the head of the rib" },
+          "appearsYears": { "male": 16, "female": 16 },
+          "fusesYears": { "male": [18, 25], "female": [18, 25] },
+          "sources": ["gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Коливні ребра XI–XII: тіло скостеніває з кінця 2-го місяця внутрішньоутробного життя. Gray 1918: епіфізи головки й горбка з'являються в 16–20 років і зростаються близько 25 років; в XI і XII ребер епіфіза горбка немає. Сучасних перевірених даних про статеву різницю не знайдено.",
+        "en": "Floating ribs XI–XII: the shaft ossifies from the end of the 2nd fetal month. Gray 1918: epiphyses of the head and tubercle appear at 16–20 y and unite about 25 y; ribs XI and XII have no tubercle epiphysis. No verified modern sex-specific data found."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "manubrium",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.27, "female": -0.27 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Скостеніває з 6-го місяця внутрішньоутробного життя. З тілом груднини зазвичай не зростається; кісткове з'єднання трапляється в похилому віці (Gray 1918) і зрідка в дітей (3,5 %, найменшому 8 років; КТ Cui 2022).",
+        "en": "Ossifies from the 6th fetal month. Usually does not fuse with the body of the sternum; bony union occurs in old age (Gray 1918) and rarely in children (3.5 %, youngest 8 y; CT Cui 2022)."
+      },
+      "sources": ["gray1918", "cui2022"]
+    },
+    {
+      "concept": "sternum_body",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.23, "female": -0.23 },
+      "ends": [],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "1-й сегмент тіла груднини (стернебра)", "en": "Sternebra 1" }
+          },
+          {
+            "names": { "uk": "2-й сегмент тіла груднини (стернебра)", "en": "Sternebra 2" }
+          },
+          {
+            "names": { "uk": "3-й сегмент тіла груднини (стернебра)", "en": "Sternebra 3" }
+          },
+          {
+            "names": { "uk": "4-й сегмент тіла груднини (стернебра)", "en": "Sternebra 4" }
+          }
+        ],
+        "fusesYears": { "male": [6.5, 25], "female": [6.5, 25] }
+      },
+      "notes": {
+        "uk": "Чотири сегменти: перші три скостенівають до народження, четвертий — на 1-му році (Gray 1918). Зрощення йде знизу вгору від статевого дозрівання й завершується до 25 років (Gray 1918); на КТ найраніше повне зрощення в 6,6 року, а половина дітей до 19 років ще має незрощені сегменти (Cui 2022).",
+        "en": "Four segments: the first three ossify before birth, the fourth in the 1st year (Gray 1918). Union proceeds from below upwards from puberty and is complete by 25 y (Gray 1918); on CT the earliest complete union is at 6.6 y, while half of children up to 19 y still have unfused segments (Cui 2022)."
+      },
+      "sources": ["gray1918", "cui2022"]
+    },
+    {
+      "concept": "xiphoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 8, "female": 8 },
+      "appearsRangeYears": { "male": [5, 18], "female": [5, 18] },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Хрящовий при народженні. Gray 1918: центр з'являється між 5 і 18 роками; КТ (Cui 2022): не скостенілий у 43 % дітей із середнім віком 9,9 року — звідси орієнтовні 8 років. З тілом груднини зростається частіше після 40 років, іноді ніколи (Gray 1918).",
+        "en": "Cartilage at birth. Gray 1918: the centre appears between 5 and 18 y; CT (Cui 2022): unossified in 43 % of children of mean age 9.9 y — hence the indicative 8 y. Fuses with the body of the sternum usually after 40 y, sometimes never (Gray 1918)."
+      },
+      "sources": ["gray1918", "cui2022"]
+    },
+    {
+      "concept": "costal_cartilage",
+      "tissue": "cartilage",
+      "ossifiedAtBirth": false,
+      "appearsYears": null,
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Гіалінові хрящі є від народження й лишаються хрящем. З віком звапнюються: на КТ (ребра 5–8) звапнення є в 64 % чоловіків і 82 % жінок 18–30 років і майже в усіх після 50 (van Dam 2026).",
+        "en": "Hyaline cartilage present from birth that stays cartilage. It calcifies with age: on CT (ribs 5–8) calcification is present in 64 % of men and 82 % of women aged 18–30 and in almost everyone after 50 (van Dam 2026)."
+      },
+      "sources": ["vandam2026", "gray1918"]
+    },
+    {
+      "concept": "clavicle",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.62, "female": -0.62 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Грудинний (медіальний) епіфіз ключиці", "en": "Sternal (medial) epiphysis of the clavicle" },
+          "appearsYears": { "male": 16, "female": 15 },
+          "fusesYears": { "male": [20, 27], "female": [19, 26] },
+          "sources": ["kellinghaus2010", "franklin2015", "ufuk2016", "cardoso2008"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Перша кістка, що починає скостенівати (5–6-й тиждень). Грудинний епіфіз — остання зона росту скелета: з'являється в 11–21 рік (Ufuk 2016; 15/16 — середина), зрощення починається в ~19–21 рік (Franklin 2015) і повне не раніше 21 року, остаточне (без лінії) — з 26 (Kellinghaus 2010; Cardoso 2008: до 25–27). Акроміальний епіфіз непостійний.",
+        "en": "The first bone to start ossifying (5th–6th week). The sternal epiphysis is the last growth plate of the skeleton: it appears at 11–21 y (Ufuk 2016; 15/16 is the middle), fusion starts at ~19–21 y (Franklin 2015), is complete no earlier than 21 y and final (no scar) from 26 y (Kellinghaus 2010; Cardoso 2008: by 25–27). An acromial epiphysis is inconstant."
+      },
+      "sources": ["gray1918", "kellinghaus2010", "franklin2015", "ufuk2016", "cardoso2008"]
+    },
+    {
+      "concept": "scapula",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "coracoid",
+          "names": { "uk": "Дзьобоподібний відросток", "en": "Coracoid process" },
+          "appearsYears": { "male": 1.3, "female": 1.3 },
+          "fusesYears": { "male": [14, 16], "female": [14, 16] },
+          "sources": ["gray1918"]
+        },
+        {
+          "id": "acromion",
+          "names": { "uk": "Акроміон", "en": "Acromion" },
+          "appearsYears": { "male": 15, "female": 15 },
+          "fusesYears": { "male": [18, 25], "female": [18, 25] },
+          "sources": ["gray1918"]
+        },
+        {
+          "id": "inferiorAngleMedialBorder",
+          "names": { "uk": "Нижній кут і медіальний край", "en": "Inferior angle and medial border" },
+          "appearsYears": { "male": 16, "female": 16 },
+          "fusesYears": { "male": [20, 25], "female": [20, 25] },
+          "sources": ["gray1918"]
+        },
+        {
+          "id": "glenoid",
+          "names": { "uk": "Верхня частина суглобової западини", "en": "Upper part of the glenoid cavity" },
+          "appearsYears": { "male": 10.5, "female": 10.5 },
+          "fusesYears": { "male": [16, 18], "female": [16, 18] },
+          "sources": ["gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "При народженні скостеніле тіло; суглобова западина, дзьобоподібний відросток, акроміон, медіальний край і нижній кут хрящові. Строки — Gray 1918 (дзьобоподібний з'являється в 15–18 міс. і приростає близько 15 років; решта з'являється в 14–20 і приростає до 25). Сучасних перевірених даних за статтю не знайдено; дівчата в середньому на ~2 роки раніше (Cardoso 2008).",
+        "en": "At birth the body is ossified; the glenoid, coracoid, acromion, medial border and inferior angle are cartilage. Ages from Gray 1918 (coracoid appears at 15–18 months and joins about 15 y; the rest appear at 14–20 and join by 25). No verified modern sex-specific data; girls are about 2 years ahead on average (Cardoso 2008)."
+      },
+      "sources": ["gray1918", "cardoso2008"]
+    },
+    {
+      "concept": "humerus",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Проксимальний епіфіз (головка й горбки)", "en": "Proximal epiphysis (head and tubercles)" },
+          "appearsYears": { "male": 0.5, "female": 0.5 },
+          "fusesYears": { "male": [14, 20], "female": [13, 18] },
+          "sources": ["lopatin2024", "gray1918", "cardoso2008"]
+        },
+        {
+          "end": "distal",
+          "names": {
+            "uk": "Дистальний епіфіз (головочка, блок, латеральний надвиросток)",
+            "en": "Distal epiphysis (capitulum, trochlea, lateral epicondyle)"
+          },
+          "appearsYears": { "male": 1.4, "female": 1.3 },
+          "fusesYears": { "male": [14.2, 17.1], "female": [11.3, 14] },
+          "sources": ["miyazaki2017"]
+        }
+      ],
+      "apophyses": [
+        {
+          "id": "medialEpicondyle",
+          "names": { "uk": "Медіальний надвиросток", "en": "Medial epicondyle" },
+          "appearsYears": { "male": 8.2, "female": 5.8 },
+          "fusesYears": { "male": [14.8, 18.6], "female": [13.5, 14.4] },
+          "sources": ["miyazaki2017"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Головка з'являється на 1-му році, горбки — пізніше, до 6 років утворюють один епіфіз (Gray 1918); зрощення починається в 13–15 (ж) / 14–16 (ч) років (Lopatin 2024), Gray — близько 20 років. Дистальний кінець: головочка з'являється в ~1,3 року, блок у 9–11, латеральний надвиросток у 10–12; зрощення (середнє ± SD) у дівчат 12,5–13,3, у хлопців 15,3–15,8 року (Miyazaki 2017, бразильська вибірка).",
+        "en": "The head appears in the 1st year and the tubercles later, forming one epiphysis by 6 y (Gray 1918); union begins at 13–15 (F) / 14–16 (M) y (Lopatin 2024), Gray: about 20 y. Distal end: capitulum appears at ~1.3 y, trochlea at 9–11, lateral epicondyle at 10–12; fusion (mean ± SD) 12.5–13.3 y in girls and 15.3–15.8 y in boys (Miyazaki 2017, Brazilian sample)."
+      },
+      "sources": ["gray1918", "lopatin2024", "miyazaki2017", "cardoso2008"]
+    },
+    {
+      "concept": "radius",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Головка променевої кістки", "en": "Head of the radius" },
+          "appearsYears": { "male": 6.2, "female": 5.5 },
+          "fusesYears": { "male": [14.9, 17.5], "female": [12.9, 14.4] },
+          "sources": ["miyazaki2017"]
+        },
+        {
+          "end": "distal",
+          "names": { "uk": "Дистальний епіфіз променевої кістки", "en": "Distal epiphysis of the radius" },
+          "appearsYears": { "male": 1.1, "female": 0.8 },
+          "fusesYears": { "male": [15, 21], "female": [13, 19] },
+          "sources": ["hassan2016", "kvist2021", "banerjee1998", "scheuer2000"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Дистальний епіфіз з'являється на 1–2-му році (Gray 1918: наприкінці 2-го; 1,1/0,8 — з пам'яті, Greulich & Pyle) і зростається останнім у передпліччі: початок у 15–16 (ч) / 13–14 (ж) років, повне зрощення в усіх до 19–21 (ч) / 18–19 (ж) років (Hassan 2016; МРТ Kvist 2021: у 18 років зрощено в 60 % хлопців і 90 % дівчат).",
+        "en": "The distal epiphysis appears in the 1st–2nd year (Gray 1918: end of the 2nd; 1.1/0.8 from memory, Greulich & Pyle) and is the last of the forearm to fuse: onset at 15–16 (M) / 13–14 (F) y, complete in everyone by 19–21 (M) / 18–19 (F) y (Hassan 2016; MRI Kvist 2021: fused at 18 y in 60 % of boys and 90 % of girls)."
+      },
+      "sources": ["gray1918", "miyazaki2017", "hassan2016", "kvist2021", "banerjee1998", "scheuer2000"]
+    },
+    {
+      "concept": "ulna",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Ліктьовий відросток (апофіз)", "en": "Olecranon (apophysis)" },
+          "appearsYears": { "male": 10.6, "female": 8.6 },
+          "fusesYears": { "male": [14.8, 17.2], "female": [13.4, 14.3] },
+          "sources": ["miyazaki2017"]
+        },
+        {
+          "end": "distal",
+          "names": { "uk": "Головка ліктьової кістки (дистальний епіфіз)", "en": "Head of the ulna (distal epiphysis)" },
+          "appearsYears": { "male": 6.5, "female": 5.5 },
+          "fusesYears": { "male": [14, 19], "female": [13, 18] },
+          "sources": ["hassan2016", "scheuer2000", "gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Дистальний епіфіз з'являється в 5–7 років (з пам'яті; Gray 1918 — близько 4), зростається з 14–15 (ч) / 13–14 (ж) до 18–19 / 17–18 років (Hassan 2016). Ліктьовий відросток з'являється в 8,6 (ж) / 10,6 (ч) року, зростається в 13,9 / 16,0 (Miyazaki 2017).",
+        "en": "The distal epiphysis appears at 5–7 y (from memory; Gray 1918: about 4), fuses from 14–15 (M) / 13–14 (F) to 18–19 / 17–18 y (Hassan 2016). The olecranon appears at 8.6 (F) / 10.6 (M) y and fuses at 13.9 / 16.0 y (Miyazaki 2017)."
+      },
+      "sources": ["gray1918", "miyazaki2017", "hassan2016", "scheuer2000"]
+    },
+    {
+      "concept": "capitate",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.25, "female": 0.2 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Головчаста кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється першою, на 1-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The capitate is cartilage at birth; single ossification centre. Gray 1918: appears першою, на 1-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918", "desanctis2014", "daneff2015"]
+    },
+    {
+      "concept": "hamate",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.35, "female": 0.3 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Гачкувата кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється на 1-му році, після головчастої. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The hamate is cartilage at birth; single ossification centre. Gray 1918: appears на 1-му році, після головчастої. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918", "desanctis2014", "daneff2015"]
+    },
+    {
+      "concept": "triquetrum",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 2.5, "female": 1.75 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Тригранна кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється на 3-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The triquetrum is cartilage at birth; single ossification centre. Gray 1918: appears на 3-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918"]
+    },
+    {
+      "concept": "lunate",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 3.5, "female": 2.5 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Півмісяцева кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється на 5-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The lunate is cartilage at birth; single ossification centre. Gray 1918: appears на 5-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918"]
+    },
+    {
+      "concept": "trapezium",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 5, "female": 3.5 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Кістка-трапеція при народженні хрящова; один центр скостеніння. Gray 1918: з'являється на 5-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The trapezium is cartilage at birth; single ossification centre. Gray 1918: appears на 5-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918"]
+    },
+    {
+      "concept": "trapezoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 5.5, "female": 4 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Трапецієподібна кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється на 8-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The trapezoid is cartilage at birth; single ossification centre. Gray 1918: appears на 8-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918"]
+    },
+    {
+      "concept": "scaphoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 5.5, "female": 4.25 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Човноподібна кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється на 6-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The scaphoid is cartilage at birth; single ossification centre. Gray 1918: appears на 6-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918"]
+    },
+    {
+      "concept": "pisiform",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 11, "female": 9 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Горохоподібна кістка при народженні хрящова; один центр скостеніння. Gray 1918: з'являється близько 12 років, останньою. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The pisiform is cartilage at birth; single ossification centre. Gray 1918: appears близько 12 років, останньою. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["greulich1959", "gray1918", "desanctis2014"]
+    },
+    {
+      "concept": "metacarpal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [
+        {
+          "end": "distal",
+          "names": { "uk": "Головка п'ясткової кістки (епіфіз II–V)", "en": "Head of the metacarpal (epiphysis of II–V)" },
+          "structures": ["FMA24466", "FMA24467", "FMA24468", "FMA24469", "FMA24470", "FMA24471", "FMA24472", "FMA24473"],
+          "appearsYears": { "male": 1.6, "female": 1.2 },
+          "fusesYears": { "male": [15.5, 18], "female": [13.5, 16] },
+          "sources": ["scheuer2000", "greulich1959", "gray1918"]
+        },
+        {
+          "end": "proximal",
+          "names": { "uk": "Основа I п'ясткової кістки (епіфіз)", "en": "Base of the first metacarpal (epiphysis)" },
+          "structures": ["FMA24464", "FMA24465"],
+          "appearsYears": { "male": 2.3, "female": 1.5 },
+          "fusesYears": { "male": [15.5, 18], "female": [13.5, 16] },
+          "sources": ["scheuer2000", "greulich1959", "gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Тіла скостенівають на 8–9-му тижні. Епіфіз — на головці II–V і на основі I кістки. Gray 1918: епіфізи з'являються близько 3 років і приростають близько 20 років. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "Shafts ossify in the 8th–9th week. The epiphysis is at the head of II–V and at the base of I. Gray 1918: epiphyses appear about 3 y and unite about 20 y. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "greulich1959", "gray1918"]
+    },
+    {
+      "concept": "hand_phalanx",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Основа фаланги (епіфіз)", "en": "Base of the phalanx (epiphysis)" },
+          "appearsYears": { "male": 1.6, "female": 1.2 },
+          "fusesYears": { "male": [15.5, 18], "female": [13.5, 16] },
+          "sources": ["scheuer2000", "greulich1959", "gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Тіла скостенівають з 8-го тижня, нігтьові фаланги першими. Епіфіз — на основі. Gray 1918: епіфізи з'являються в 3–5 років і зростаються в 18–20 років. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "Shafts ossify from the 8th week, distal phalanges first. The epiphysis is at the base. Gray 1918: epiphyses appear at 3–5 y and fuse at 18–20 y. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "greulich1959", "gray1918"]
+    },
+    {
+      "concept": "hip_bone",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "iliacCrest",
+          "names": { "uk": "Апофіз клубового гребеня", "en": "Iliac crest apophysis" },
+          "appearsYears": { "male": 13, "female": 12 },
+          "fusesYears": { "male": [17.3, 19.2], "female": [17.1, 20.1] },
+          "sources": ["lottering2017", "ekizoglu2016", "hoppenfeld2004"]
+        },
+        {
+          "id": "ischialTuberosity",
+          "names": { "uk": "Апофіз сідничого горба", "en": "Ischial tuberosity apophysis" },
+          "appearsYears": { "male": 14, "female": 14 },
+          "fusesYears": { "male": [20, 25], "female": [20, 25] },
+          "sources": ["gray1918"]
+        }
+      ],
+      "fusion": {
+        "parts": [
+          {
+            "names": { "uk": "Клубова кістка", "en": "Ilium" }
+          },
+          {
+            "names": { "uk": "Сіднича кістка", "en": "Ischium" }
+          },
+          {
+            "names": { "uk": "Лобкова кістка", "en": "Pubis" }
+          }
+        ],
+        "stages": [
+          {
+            "names": { "uk": "Сідничо-лобкове з'єднання (нижні гілки)", "en": "Ischiopubic synchondrosis (inferior rami)" },
+            "fusesYears": { "male": [7, 13], "female": [4, 9] },
+            "sources": ["gregory2019", "gray1918"]
+          },
+          {
+            "names": { "uk": "Y-подібний хрящ кульшової западини", "en": "Triradiate (Y-shaped) cartilage of the acetabulum" },
+            "fusesYears": { "male": [13, 16], "female": [12, 15] },
+            "sources": ["parvaresh2018", "gray1918"]
+          }
+        ],
+        "fusesYears": { "male": [13, 16], "female": [12, 15] }
+      },
+      "notes": {
+        "uk": "Три первинні кістки (клубова — 8–9-й тиждень, сіднича — 3-й місяць, лобкова — 4–5-й місяць). Нижні гілки зростаються в 4–9 (ж) / 7–13 (ч) років (КТ Gregory 2019), Y-подібний хрящ закривається в медіані 14,5 (ж) / 14,3 (ч) року (КТ Parvaresh 2018; діапазон проставлено навколо медіани). Апофіз клубового гребеня з'являється з ~12 років (Ekizoglu 2016), «шапка» Ріссера 4 — 14,9 (ж) / 16,0 (ч) (Hoppenfeld 2004), повне зрощення 17–20 років (Lottering 2017).",
+        "en": "Three primary bones (ilium 8th–9th week, ischium 3rd month, pubis 4th–5th month). The inferior rami fuse at 4–9 (F) / 7–13 (M) y (CT Gregory 2019); the triradiate cartilage closes at a median of 14.5 (F) / 14.3 (M) y (CT Parvaresh 2018; the range is set around the median). The iliac crest apophysis appears from ~12 y (Ekizoglu 2016), Risser 4 at 14.9 (F) / 16.0 (M) (Hoppenfeld 2004), complete fusion at 17–20 y (Lottering 2017)."
+      },
+      "sources": ["gray1918", "gregory2019", "parvaresh2018", "lottering2017", "ekizoglu2016", "hoppenfeld2004"]
+    },
+    {
+      "concept": "femur",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.59, "female": -0.59 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Головка стегнової кістки", "en": "Femoral head" },
+          "appearsYears": { "male": 0.5, "female": 0.5 },
+          "fusesYears": { "male": [14, 19], "female": [12, 16] },
+          "sources": ["sugawara2019", "scheuer2000", "gray1918"]
+        },
+        {
+          "end": "distal",
+          "names": { "uk": "Дистальний епіфіз стегнової кістки", "en": "Distal epiphysis of the femur" },
+          "appearsYears": { "male": -0.04, "female": -0.04 },
+          "fusesYears": { "male": [16, 20], "female": [14, 18] },
+          "sources": ["kvist2021", "gray1918"]
+        }
+      ],
+      "apophyses": [
+        {
+          "id": "greaterTrochanter",
+          "names": { "uk": "Великий вертлюг", "en": "Greater trochanter" },
+          "appearsYears": { "male": 3, "female": 2.5 },
+          "fusesYears": { "male": [16, 18], "female": [14, 16] },
+          "sources": ["scheuer2000", "gray1918"]
+        },
+        {
+          "id": "lesserTrochanter",
+          "names": { "uk": "Малий вертлюг", "en": "Lesser trochanter" },
+          "appearsYears": { "male": 11, "female": 9 },
+          "fusesYears": { "male": [15, 17], "female": [13, 16] },
+          "sources": ["scheuer2000", "gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Дистальний епіфіз є вже при народженні (9-й місяць; Gray 1918). Головка з'являється в медіані 6 міс., у 95 % — до 12 міс. (Sugawara 2019). Дистальний кінець зростається: у 18 років у 83 % хлопців і 98 % дівчат (МРТ Kvist 2021). Строки зрощення головки й вертлюгів — з пам'яті (Scheuer & Black); Gray 1918: вертлюги, потім головка після статевого дозрівання, дистальний кінець — близько 20 років.",
+        "en": "The distal epiphysis is already present at birth (9th month; Gray 1918). The head appears at a median of 6 months, in 95 % by 12 months (Sugawara 2019). The distal end is fused at 18 y in 83 % of boys and 98 % of girls (MRI Kvist 2021). Fusion ages of the head and trochanters are from memory (Scheuer & Black); Gray 1918: trochanters, then the head after puberty, the distal end about 20 y."
+      },
+      "sources": ["gray1918", "sugawara2019", "kvist2021", "scheuer2000"]
+    },
+    {
+      "concept": "patella",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 4, "female": 3 },
+      "appearsRangeYears": { "male": [2, 6], "female": [2, 6] },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Сесамоподібна кістка в сухожилку чотириголового м'яза; хрящова при народженні. Gray 1918: центр з'являється на 2–3-му році, іноді до 6-го, скостеніння завершується до статевого дозрівання. Різниця між статями (3/4) — з пам'яті.",
+        "en": "A sesamoid bone in the quadriceps tendon; cartilage at birth. Gray 1918: the centre appears in the 2nd–3rd year, sometimes as late as the 6th; ossification completes by puberty. The sex difference (3/4 y) is from memory."
+      },
+      "sources": ["gray1918", "scheuer2000"]
+    },
+    {
+      "concept": "tibia",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.59, "female": -0.59 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Проксимальний епіфіз великогомілкової кістки", "en": "Proximal epiphysis of the tibia" },
+          "appearsYears": { "male": 0, "female": 0 },
+          "fusesYears": { "male": [15, 20], "female": [13, 18] },
+          "sources": ["kvist2021", "gray1918"]
+        },
+        {
+          "end": "distal",
+          "names": { "uk": "Дистальний епіфіз великогомілкової кістки", "en": "Distal epiphysis of the tibia" },
+          "appearsYears": { "male": 0.5, "female": 0.4 },
+          "fusesYears": { "male": [14, 18], "female": [13, 17] },
+          "sources": ["kvist2021", "banerjee1998", "scheuer2000"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Проксимальний епіфіз з'являється перед народженням або одразу після нього (Gray 1918), разом з язикоподібним відростком для горбистості. Зрощення (МРТ Kvist 2021, частка повністю зрощених): проксимальний кінець у 17 років — 56 % хлопців і 97 % дівчат; дистальний у 16 років — 58 % і 93 %. Поява дистального епіфіза (0,4–0,5 року) — з пам'яті; Gray 1918 — на 2-му році.",
+        "en": "The proximal epiphysis appears before or just after birth (Gray 1918), with a tongue-shaped process for the tuberosity. Fusion (MRI Kvist 2021, share fully fused): proximal end at 17 y — 56 % of boys, 97 % of girls; distal end at 16 y — 58 % and 93 %. Appearance of the distal epiphysis (0.4–0.5 y) is from memory; Gray 1918: in the 2nd year."
+      },
+      "sources": ["gray1918", "kvist2021", "banerjee1998", "scheuer2000"]
+    },
+    {
+      "concept": "fibula",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.57, "female": -0.57 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Головка малогомілкової кістки", "en": "Head of the fibula" },
+          "appearsYears": { "male": 4, "female": 3 },
+          "fusesYears": { "male": [15, 19], "female": [13, 17] },
+          "sources": ["scheuer2000", "gray1918"]
+        },
+        {
+          "end": "distal",
+          "names": { "uk": "Дистальний епіфіз (латеральна кісточка)", "en": "Distal epiphysis (lateral malleolus)" },
+          "appearsYears": { "male": 1, "female": 0.8 },
+          "fusesYears": { "male": [14.5, 18], "female": [12.5, 17] },
+          "sources": ["banerjee1998", "scheuer2000", "gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Gray 1918: нижній епіфіз з'являється на 2-му році й приростає близько 20, верхній — близько 4 і 25 років (це пізніше за сучасні дані). Зрощення дистального кінця прив'язано до гомілковостопного суглоба: у 17–18 (ч) / 16–17 (ж) років зрощені всі (Banerjee 1998). Решта — з пам'яті.",
+        "en": "Gray 1918: the lower epiphysis appears in the 2nd year and unites about 20, the upper about 4 and 25 y (later than modern data). Distal fusion follows the ankle joint: all fused by 17–18 (M) / 16–17 (F) y (Banerjee 1998). The rest is from memory."
+      },
+      "sources": ["gray1918", "banerjee1998", "scheuer2000"]
+    },
+    {
+      "concept": "talus",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.17, "female": -0.17 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Скостеніває близько 7-го місяця внутрішньоутробного життя (Gray 1918). Задній відросток іноді має окремий центр і може лишитися окремою трикутною кісткою (os trigonum).",
+        "en": "Ossifies about the 7th fetal month (Gray 1918). The posterior process sometimes has its own centre and may remain a separate os trigonum."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "calcaneus",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.25, "female": -0.25 },
+      "ends": [],
+      "apophyses": [
+        {
+          "id": "tuberosity",
+          "names": { "uk": "Апофіз горба п'яткової кістки", "en": "Calcaneal tuberosity apophysis" },
+          "appearsYears": { "male": 7.2, "female": 5.2 },
+          "fusesYears": { "male": [13, 17], "female": [11, 15] },
+          "sources": ["blythe2022", "kvist2021", "rossi2016"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Тіло скостеніває з 6-го місяця (Gray 1918). Апофіз горба з'являється в середньому в 5,2 (ж) / 7,2 (ч) року, зрощення починається в 11,2 / 13,3 року (КТ Blythe 2022); у 15 років повністю зрощений у 90 % дівчат і 52 % хлопців, у 17 — майже в усіх (МРТ Kvist 2021). Стопа зростається раніше за інші ділянки.",
+        "en": "The body ossifies from the 6th fetal month (Gray 1918). The tuberosity apophysis appears on average at 5.2 (F) / 7.2 (M) y and starts fusing at 11.2 / 13.3 y (CT Blythe 2022); at 15 y it is fully fused in 90 % of girls and 52 % of boys, at 17 in nearly all (MRI Kvist 2021). The foot fuses earlier than other regions."
+      },
+      "sources": ["gray1918", "blythe2022", "kvist2021", "rossi2016"]
+    },
+    {
+      "concept": "cuboid",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.04, "female": -0.04 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Центр з'являється на 9-му місяці внутрішньоутробного життя (Gray 1918); у частини доношених дітей — лише після народження.",
+        "en": "The centre appears in the 9th fetal month (Gray 1918); in some term babies only after birth."
+      },
+      "sources": ["gray1918"]
+    },
+    {
+      "concept": "lateral_cuneiform",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 0.6, "female": 0.4 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Бічна клиноподібна кістка при народженні хрящова. Gray 1918: з'являється на 1-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The lateral cuneiform is cartilage at birth. Gray 1918: appears на 1-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "gray1918"]
+    },
+    {
+      "concept": "medial_cuneiform",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 2.5, "female": 1.5 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Присередня клиноподібна кістка при народженні хрящова. Gray 1918: з'являється на 3-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The medial cuneiform is cartilage at birth. Gray 1918: appears на 3-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "gray1918"]
+    },
+    {
+      "concept": "intermediate_cuneiform",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 3, "female": 2 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Проміжна клиноподібна кістка при народженні хрящова. Gray 1918: з'являється на 4-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The intermediate cuneiform is cartilage at birth. Gray 1918: appears на 4-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "gray1918"]
+    },
+    {
+      "concept": "navicular",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 3, "female": 2 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Човноподібна кістка стопи при народженні хрящова. Gray 1918: з'являється на 4-му році. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "The navicular is cartilage at birth. Gray 1918: appears на 4-му році. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "gray1918"]
+    },
+    {
+      "concept": "metatarsal",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.56, "female": -0.56 },
+      "ends": [
+        {
+          "end": "distal",
+          "names": { "uk": "Головка плеснової кістки (епіфіз II–V)", "en": "Head of the metatarsal (epiphysis of II–V)" },
+          "structures": ["FMA24509", "FMA24510", "FMA24511", "FMA24512", "FMA24513", "FMA24514", "FMA24515", "FMA24516"],
+          "appearsYears": { "male": 3, "female": 2 },
+          "fusesYears": { "male": [14, 17], "female": [12, 15] },
+          "sources": ["scheuer2000", "gray1918", "kvist2021"]
+        },
+        {
+          "end": "proximal",
+          "names": { "uk": "Основа I плеснової кістки (епіфіз)", "en": "Base of the first metatarsal (epiphysis)" },
+          "structures": ["FMA24507", "FMA24508"],
+          "appearsYears": { "male": 2.5, "female": 1.5 },
+          "fusesYears": { "male": [14, 17], "female": [12, 15] },
+          "sources": ["scheuer2000", "gray1918", "kvist2021"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Тіла скостенівають з 9-го тижня. Gray 1918: основа I з'являється близько 3 років, головки II–V — у 5–8 років, зрощення в 18–20 років (пізніше за сучасні дані). Стопа закривається раніше за кисть (Kvist 2021). Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "Shafts ossify from the 9th week. Gray 1918: the base of I appears about 3 y, the heads of II–V at 5–8 y, fusion at 18–20 y (later than modern data). The foot closes before the hand (Kvist 2021). Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "gray1918", "kvist2021"]
+    },
+    {
+      "concept": "foot_sesamoid",
+      "tissue": "bone",
+      "ossifiedAtBirth": false,
+      "appearsYears": { "male": 11, "female": 9 },
+      "ends": [],
+      "fusion": null,
+      "notes": {
+        "uk": "Сесамоподібні кістки під головкою I плеснової кістки, хрящові до 8–12 років. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "Sesamoid bones under the head of the first metatarsal, cartilaginous until 8–12 y. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000"]
+    },
+    {
+      "concept": "foot_phalanx",
+      "tissue": "bone",
+      "ossifiedAtBirth": true,
+      "appearsYears": { "male": -0.54, "female": -0.54 },
+      "ends": [
+        {
+          "end": "proximal",
+          "names": { "uk": "Основа фаланги (епіфіз)", "en": "Base of the phalanx (epiphysis)" },
+          "appearsYears": { "male": 2.5, "female": 1.5 },
+          "fusesYears": { "male": [14, 17], "female": [12, 15] },
+          "sources": ["scheuer2000", "gray1918"]
+        }
+      ],
+      "fusion": null,
+      "notes": {
+        "uk": "Тіла скостенівають близько 10-го тижня (деякі середні й нігтьові фаланги малих пальців — після народження). Gray 1918: основи з'являються в 4–10 років і приростають близько 18. Значення з пам'яті (Scheuer & Black / Schaefer), потребує звірки.",
+        "en": "Shafts ossify about the 10th week (some middle and distal phalanges of the small toes only after birth). Gray 1918: bases appear at 4–10 y and unite about 18 y. Values from memory (Scheuer & Black / Schaefer), to be checked."
+      },
+      "sources": ["scheuer2000", "gray1918"]
+    }
+  ],
+  "skull": {
+    "fontanelles": [
+      {
+        "id": "anterior",
+        "names": { "uk": "Переднє (велике) тім'ячко", "en": "Anterior fontanelle" },
+        "closesYears": [0.5, 2],
+        "typicalYears": 1.3,
+        "sources": ["pindrik2014", "boran2018", "kirkpatrick2019", "duc1986", "gray1918"],
+        "notes": {
+          "uk": "Дуже мінливо, без різниці між статями (Duc & Largo 1986). На КТ закрите в 3–5 % у 5–6 міс., понад 50 % у 16 міс., 88 % у 20 міс. (Pindrik 2014); клінічно — 9,7 ± 5,0 міс. (Boran 2018). Gray 1918: до середини 2-го року.",
+          "en": "Very variable, no sex difference (Duc & Largo 1986). On CT closed in 3–5 % at 5–6 months, over 50 % at 16 months, 88 % at 20 months (Pindrik 2014); clinically 9.7 ± 5.0 months (Boran 2018). Gray 1918: by the middle of the 2nd year."
+        }
+      },
+      {
+        "id": "posterior",
+        "names": { "uk": "Заднє (мале) тім'ячко", "en": "Posterior fontanelle" },
+        "closesYears": [0, 0.25],
+        "sources": ["gray1918", "kirkpatrick2019"],
+        "notes": {
+          "uk": "Закривається протягом 1–2 місяців після народження (Gray 1918); на КТ відкрите в 7 % дітей 1–3 міс. в одній із груп (Kirkpatrick 2019).",
+          "en": "Closes within 1–2 months of birth (Gray 1918); on CT open in 7 % of 1–3-month-olds in one group (Kirkpatrick 2019)."
+        }
+      },
+      {
+        "id": "sphenoidal",
+        "names": { "uk": "Клиноподібне (передньобічне) тім'ячко", "en": "Sphenoidal (anterolateral) fontanelle" },
+        "closesYears": [0.1, 0.5],
+        "sources": ["gray1918", "scheuer2000"],
+        "notes": {
+          "uk": "Gray 1918: бічні тім'ячка закриваються за 1–2 місяці; у сучасних підручниках — близько 6 місяців (з пам'яті). Первинних досліджень із віком закриття не знайдено.",
+          "en": "Gray 1918: the lateral fontanelles close within 1–2 months; modern textbooks give about 6 months (from memory). No primary study with closure ages found."
+        }
+      },
+      {
+        "id": "mastoid",
+        "names": { "uk": "Соскоподібне (задньобічне) тім'ячко", "en": "Mastoid (posterolateral) fontanelle" },
+        "closesYears": [0.1, 1.5],
+        "sources": ["gray1918", "scheuer2000"],
+        "notes": {
+          "uk": "Gray 1918: за 1–2 місяці; у сучасних підручниках — 6–18 місяців (з пам'яті). Первинних досліджень не знайдено.",
+          "en": "Gray 1918: within 1–2 months; modern textbooks 6–18 months (from memory). No primary study found."
+        }
+      }
+    ],
+    "sutures": [
+      {
+        "id": "metopic",
+        "names": { "uk": "Лобовий (метопічний) шов", "en": "Metopic suture" },
+        "between": ["frontal"],
+        "closesYears": [0.25, 1.6],
+        "sources": ["vu2001", "teager2019", "han2025"],
+        "notes": {
+          "uk": "Фізіологічне закриття з 3 до 9–19 місяців; у частини дорослих лишається.",
+          "en": "Physiological closure from 3 to 9–19 months; persists in some adults."
+        }
+      },
+      {
+        "id": "sagittal",
+        "names": { "uk": "Сагітальний шов", "en": "Sagittal suture" },
+        "between": ["parietal"],
+        "closesYears": [20, 80],
+        "sources": ["barszcz2021", "chawla2023", "han2025"],
+        "notes": {
+          "uk": "У дітей відкритий (83 % ще відкриті в 9 років, Han 2025). Облітерація починається в дорослому віці (окремі випадки з 13 років; ділянка S4 — у середньому з 50 років, Barszcz 2021); серед склепінних швів закривається першим (Chawla 2023). Вік закриття ненадійний і дуже мінливий; діапазон 20–80 — умовний.",
+          "en": "Open in children (83 % still open at 9 y, Han 2025). Obliteration starts in adulthood (isolated cases from 13 y; segment S4 at a mean of 50 y, Barszcz 2021); it is the first vault suture to close (Chawla 2023). Closure age is unreliable and very variable; the 20–80 range is nominal."
+        }
+      },
+      {
+        "id": "coronal",
+        "names": { "uk": "Вінцевий шов", "en": "Coronal suture" },
+        "between": ["frontal", "parietal"],
+        "closesYears": [25, 85],
+        "sources": ["chawla2023"],
+        "notes": {
+          "uk": "Закривається після сагітального (Chawla 2023); діапазон умовний.",
+          "en": "Closes after the sagittal suture (Chawla 2023); the range is nominal."
+        }
+      },
+      {
+        "id": "lambdoid",
+        "names": { "uk": "Ламбдоподібний шов", "en": "Lambdoid suture" },
+        "between": ["parietal", "occipital"],
+        "closesYears": [30, 90],
+        "sources": ["chawla2023"],
+        "notes": {
+          "uk": "Закривається останнім і слабко пов'язаний з віком; у багатьох людей лишається відкритим усе життя. Діапазон умовний.",
+          "en": "Closes last and is weakly related to age; remains open for life in many people. The range is nominal."
+        }
+      }
+    ],
+    "synchondroses": [
+      {
+        "id": "sphenoOccipital",
+        "names": { "uk": "Клиноподібно-потиличний хрящ (синхондроз)", "en": "Spheno-occipital synchondrosis" },
+        "between": ["sphenoid", "occipital"],
+        "closesYears": { "male": [12, 18], "female": [11, 17] },
+        "sources": ["dalilikajan2021", "vu2021", "hisham2018", "gray1918"],
+        "notes": {
+          "uk": "КТ: зрощення починається з 9 років, найраніше повне — у 12 (ч) / 13 (ж), відкритий до 15 / 14, завершується до 17 (Dalili Kajan 2021); Vu 2021: середина 9, кінець 17 років. Інші вибірки дають пізніше: середнє повного зрощення 20,8 (ч) / 19,8 (ж) (Hisham 2018); Gray 1918 — 18–25 років.",
+          "en": "CT: fusion starts from 9 y, earliest complete at 12 (M) / 13 (F), open until 15 / 14, finished by 17 (Dalili Kajan 2021); Vu 2021: midpoint 9, completion 17 y. Other samples are later: mean complete fusion 20.8 (M) / 19.8 (F) y (Hisham 2018); Gray 1918: 18–25 y."
+        }
+      }
+    ]
+  },
+  "teeth": {
+    "comment": "eruptsYears — 5-й…95-й перцентиль віку появи коронки над яснами (чеські діти, Šindelářová 2017), medianYears — медіана; права сторона, ліва практично така сама. Перевірка з таблицею ADA збігається в межах року.",
+    "permanent": [
+      {
+        "concept": "incisor",
+        "position": "central",
+        "jaw": "upper",
+        "structures": ["FMA55681", "FMA55682"],
+        "eruptsYears": { "male": [6.72, 7.36], "female": [6.32, 7.46] },
+        "medianYears": { "male": 7.04, "female": 6.89 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "incisor",
+        "position": "lateral",
+        "jaw": "upper",
+        "structures": ["FMA55680", "FMA55683"],
+        "eruptsYears": { "male": [6.73, 9.33], "female": [6.53, 8.7] },
+        "medianYears": { "male": 8.03, "female": 7.61 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "canine",
+        "position": "canine",
+        "jaw": "upper",
+        "structures": ["FMA55798", "FMA55799"],
+        "eruptsYears": { "male": [9.98, 12.67], "female": [9.19, 11.71] },
+        "medianYears": { "male": 11.32, "female": 10.45 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "premolar",
+        "position": "first",
+        "jaw": "upper",
+        "structures": ["FMA55689", "FMA55690"],
+        "eruptsYears": { "male": [8.4, 10.69], "female": [8.22, 10.52] },
+        "medianYears": { "male": 9.55, "female": 9.37 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "premolar",
+        "position": "second",
+        "jaw": "upper",
+        "structures": ["FMA55688", "FMA55691"],
+        "eruptsYears": { "male": [9.59, 12.38], "female": [9.51, 12.21] },
+        "medianYears": { "male": 10.98, "female": 10.86 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "molar",
+        "position": "first",
+        "jaw": "upper",
+        "structures": ["FMA55698", "FMA55699"],
+        "eruptsYears": { "male": [6.35, 7.37], "female": [5.98, 7.26] },
+        "medianYears": { "male": 6.86, "female": 6.62 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "molar",
+        "position": "second",
+        "jaw": "upper",
+        "structures": ["FMA55697", "FMA55700"],
+        "eruptsYears": { "male": [11.03, 14.32], "female": [11.25, 13.71] },
+        "medianYears": { "male": 12.67, "female": 12.48 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "incisor",
+        "position": "central",
+        "jaw": "lower",
+        "structures": ["FMA57142", "FMA57143"],
+        "eruptsYears": { "male": [5.57, 7.25], "female": [5.24, 7.18] },
+        "medianYears": { "male": 6.41, "female": 6.21 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "incisor",
+        "position": "lateral",
+        "jaw": "lower",
+        "structures": ["FMA57140", "FMA57141"],
+        "eruptsYears": { "male": [6.6, 8.07], "female": [6.47, 7.88] },
+        "medianYears": { "male": 7.34, "female": 7.18 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "canine",
+        "position": "canine",
+        "jaw": "lower",
+        "structures": ["FMA55686", "FMA55687"],
+        "eruptsYears": { "male": [8.33, 10.49], "female": [8.06, 10.17] },
+        "medianYears": { "male": 9.41, "female": 9.12 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "premolar",
+        "position": "first",
+        "jaw": "lower",
+        "structures": ["FMA55694", "FMA55693"],
+        "eruptsYears": { "male": [9, 11.02], "female": [8.56, 10.93] },
+        "medianYears": { "male": 10.01, "female": 9.75 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "premolar",
+        "position": "second",
+        "jaw": "lower",
+        "structures": ["FMA55695", "FMA55692"],
+        "eruptsYears": { "male": [9.49, 12.29], "female": [9.4, 11.84] },
+        "medianYears": { "male": 10.89, "female": 10.62 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "molar",
+        "position": "first",
+        "jaw": "lower",
+        "structures": ["FMA55705", "FMA55704"],
+        "eruptsYears": { "male": [5.69, 7.25], "female": [5.19, 7.14] },
+        "medianYears": { "male": 6.47, "female": 6.17 },
+        "sources": ["sindelarova2017"]
+      },
+      {
+        "concept": "molar",
+        "position": "second",
+        "jaw": "lower",
+        "structures": ["FMA55706", "FMA55703"],
+        "eruptsYears": { "male": [10.66, 14.17], "female": [10.16, 13.45] },
+        "medianYears": { "male": 12.41, "female": 11.81 },
+        "sources": ["sindelarova2017"]
+      }
+    ],
+    "deciduousModelled": false,
+    "thirdMolarsModelled": false,
+    "beforeEruption": {
+      "display": "hidden",
+      "notes": {
+        "uk": "До початку eruptsYears постійний зуб ще формується в кістці щелепи. Застосунок ховає його (або, за бажанням користувача, показує напівпрозорим «зачатком» у щелепі) і пояснює в картці: «молочні зуби в моделі не показані». Між початком і кінцем eruptsYears зуб показується як такий, що прорізується.",
+        "en": "Before eruptsYears starts, the permanent tooth is still forming inside the jaw bone. The app hides it (or, if the user asks, shows it as a translucent germ in the jaw) and explains on the card that deciduous teeth are not shown. Between the start and end of eruptsYears the tooth is shown as erupting."
+      }
+    },
+    "deciduous": {
+      "eruptsYears": [0.5, 2.5],
+      "shedsYears": [6, 12],
+      "sources": ["gray1918"],
+      "notes": {
+        "uk": "Молочні зуби (20) прорізуються приблизно з 7 міс. до кінця 2-го року (Gray 1918); випадають з ~6 до ~12 років, коли їх заміщують постійні. У моделі їх немає.",
+        "en": "The 20 deciduous teeth erupt from about 7 months to the end of the 2nd year (Gray 1918) and are shed from ~6 to ~12 y as permanent teeth replace them. They are not in the model."
+      }
+    },
+    "ageing": { "uk": "Втрата зубів у старості й стирання коронок не змодельовані.", "en": "Tooth loss and wear in old age are not modelled." }
+  }
+}

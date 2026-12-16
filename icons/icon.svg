@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Anatomique</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#25282d"/>
+      <stop offset="1" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6eedd"/>
+      <stop offset="1" stop-color="#d9c7a3"/>
+    </linearGradient>
+    <symbol id="bone" viewBox="-60 -200 120 400" overflow="visible">
+      <rect x="-17" y="-160" width="34" height="320" rx="17"/>
+      <circle cx="-19" cy="-158" r="29"/>
+      <circle cx="19" cy="-158" r="29"/>
+      <circle cx="-19" cy="158" r="29"/>
+      <circle cx="19" cy="158" r="29"/>
+    </symbol>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="url(#ivory)">
+    <use href="#bone" x="-60" y="-200" width="120" height="400" transform="translate(196 262) rotate(19)"/>
+    <use href="#bone" x="-60" y="-200" width="120" height="400" transform="translate(316 262) rotate(-19)"/>
+  </g>
+  <use href="#bone" x="-60" y="-200" width="120" height="400" fill="#3fc6c0" transform="translate(256 318) rotate(90) scale(0.62 0.42)"/>
+</svg>

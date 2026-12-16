@@ -1,0 +1,685 @@
+{
+ "schema": 1,
+ "verified": false,
+ "generatedAt": null,
+ "generator": "tools/make-passive.mjs",
+ "notes": {
+  "joints": "posture: floor of the user's spring (the simulation's stand-in for the muscles that hold a posture and are not simulated: co-contraction of the trunk, neck and shoulder-girdle stabilisers); chosen so that the strongest single limb muscle at full activation moves a spinal segment by a few degrees at most and the shoulder girdle by well under half its range (measured by tests/unit/plausibility.ts), not taken from a source. passive: stiffness of a relaxed joint around the anatomical neutral (used when the muscles hold the pose: a released body sags against it); endMoment: passive moment at a limit of the range, rising exponentially (width endWidth) in a zone before the limit beyond the neutral. Orders of magnitude from general knowledge of in-vitro spine testing (segment ranges of motion are reported under pure moments of a few N·m: about 7.5 N·m lumbar, 1.5-2 N·m cervical) and of passive joint moments of the limbs (tens of N·m at the end of the hip, knee and ankle ranges, a few N·m at the elbow and wrist); none of these papers was opened for this file, so every class is an estimate.",
+  "fibre": "Active force of a fibre is zero at or below min and at or above max (relative to the optimal fibre length of data/muscles/mechanics.json) and rises from min to transition on the steep ascending limb (OpenSim default curve); the simulation keeps its Gaussian between and tapers it to zero outside (smoothstep). A muscle cannot pull a joint beyond its shortest fibre length.",
+  "contact": "Capsules fitted to the bone and muscle meshes of each rig segment (tools/make-passive.mjs). A pair overlapping more than in the user's pose plus the tolerance is pushed apart with stiffness x overlap. The volumes are coarse (no skin or fat, a stadium for the trunk, a capsule for the head and each limb segment); contact acts only in the muscle simulation, not on the user's own posing."
+ },
+ "sources": [
+  {
+   "id": "opensim-afl",
+   "title": "OpenSim core, OpenSim/Actuators/ActiveForceLengthCurve.h (default parameters: minActiveNormFiberLength 0.4441, transitionNormFiberLength 0.73, maxActiveNormFiberLength 1.8123; chosen to match the active force-length curve of human sarcomeres after Nigg & Herzog 1994, descending limb after Gollapudi & Lin 2009), commit 2270126d7d01da027cc7eb543f04361bd2cda949",
+   "url": "https://github.com/opensim-org/opensim-core/blob/2270126d7d01da027cc7eb543f04361bd2cda949/OpenSim/Actuators/ActiveForceLengthCurve.h",
+   "license": "Apache-2.0 (values quoted as facts)",
+   "readOn": "2026-12-15"
+  }
+ ],
+ "fibre": {
+  "min": 0.4441,
+  "transition": 0.73,
+  "max": 1.8123,
+  "status": "sourced",
+  "source": "opensim-afl"
+ },
+ "joints": [
+  {
+   "match": "intervertebral.T12-L1",
+   "posture": 200,
+   "passive": 60,
+   "endMoment": 7.5,
+   "endWidth": 0.03,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "intervertebral.L",
+   "posture": 200,
+   "passive": 60,
+   "endMoment": 7.5,
+   "endWidth": 0.03,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "intervertebral.T",
+   "posture": 200,
+   "passive": 60,
+   "endMoment": 5,
+   "endWidth": 0.01,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "intervertebral.C",
+   "posture": 40,
+   "passive": 10,
+   "endMoment": 2,
+   "endWidth": 0.03,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "atlanto",
+   "posture": 40,
+   "passive": 10,
+   "endMoment": 2,
+   "endWidth": 0.03,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "temporomandibular",
+   "posture": 0,
+   "passive": 0.5,
+   "endMoment": 1,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "sternocostal",
+   "posture": 0,
+   "passive": 600,
+   "endMoment": 20,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "sternoclavicular",
+   "posture": 300,
+   "passive": 10,
+   "endMoment": 10,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "acromioclavicular",
+   "posture": 300,
+   "passive": 10,
+   "endMoment": 10,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "shoulder",
+   "posture": 0,
+   "passive": 2,
+   "endMoment": 10,
+   "endWidth": 0.1,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "elbow",
+   "posture": 0,
+   "passive": 0.5,
+   "endMoment": 5,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "radiocarpal",
+   "posture": 0,
+   "passive": 0.3,
+   "endMoment": 2,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "midcarpal",
+   "posture": 0,
+   "passive": 0.3,
+   "endMoment": 2,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "carpometacarpal",
+   "posture": 0,
+   "passive": 0.1,
+   "endMoment": 1,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "metacarpophalangeal",
+   "posture": 0,
+   "passive": 0.03,
+   "endMoment": 0.3,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "interphalangeal",
+   "posture": 0,
+   "passive": 0.03,
+   "endMoment": 0.3,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "hip",
+   "posture": 0,
+   "passive": 5,
+   "endMoment": 20,
+   "endWidth": 0.1,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "knee",
+   "posture": 0,
+   "passive": 2,
+   "endMoment": 10,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "ankle",
+   "posture": 0,
+   "passive": 3,
+   "endMoment": 10,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "subtalar",
+   "posture": 0,
+   "passive": 3,
+   "endMoment": 10,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  },
+  {
+   "match": "metatarsophalangeal",
+   "posture": 0,
+   "passive": 0.1,
+   "endMoment": 1,
+   "endWidth": 0.05,
+   "status": "estimated",
+   "source": null
+  }
+ ],
+ "contact": {
+  "stiffness": 30000,
+  "tolerance": 0.004,
+  "status": "estimated",
+  "fit": {
+   "shrink": 0.9,
+   "method": "median over 6 bins x 12 sectors of the outermost bone or muscle vertex around the axis (limbs, head, neck, foot); 2nd-98th / 3rd-97th percentile extents (trunk parts, two capsules side by side)"
+  },
+  "bodies": [
+   {
+    "id": "head",
+    "node": "FMA52735",
+    "capsules": [
+     {
+      "a": [
+       -0.0009,
+       1.5792,
+       0.0205
+      ],
+      "b": [
+       -0.0007,
+       1.635,
+       -0.0412
+      ],
+      "r": 0.0715
+     }
+    ]
+   },
+   {
+    "id": "neck",
+    "node": "FMA12523",
+    "capsules": [
+     {
+      "a": [
+       -0.0007,
+       1.5007,
+       -0.0248
+      ],
+      "b": [
+       -0.0007,
+       1.5008,
+       -0.0248
+      ],
+      "r": 0.0396
+     }
+    ]
+   },
+   {
+    "id": "thorax.upper",
+    "node": "FMA9248",
+    "capsules": [
+     {
+      "a": [
+       -0.0073,
+       1.3449,
+       -0.0143
+      ],
+      "b": [
+       -0.0073,
+       1.4111,
+       -0.0143
+      ],
+      "r": 0.0859
+     },
+     {
+      "a": [
+       0.0186,
+       1.3449,
+       -0.0143
+      ],
+      "b": [
+       0.0186,
+       1.4111,
+       -0.0143
+      ],
+      "r": 0.0859
+     }
+    ]
+   },
+   {
+    "id": "thorax.lower",
+    "node": "FMA10014",
+    "capsules": [
+     {
+      "a": [
+       -0.024,
+       1.1892,
+       0.0039
+      ],
+      "b": [
+       -0.024,
+       1.271,
+       0.0039
+      ],
+      "r": 0.1025
+     },
+     {
+      "a": [
+       0.0246,
+       1.1892,
+       0.0039
+      ],
+      "b": [
+       0.0246,
+       1.271,
+       0.0039
+      ],
+      "r": 0.1025
+     }
+    ]
+   },
+   {
+    "id": "abdomen",
+    "node": "FMA13074",
+    "capsules": [
+     {
+      "a": [
+       -0.026,
+       1.0277,
+       0.0099
+      ],
+      "b": [
+       -0.026,
+       1.1081,
+       0.0099
+      ],
+      "r": 0.0891
+     },
+     {
+      "a": [
+       0.0302,
+       1.0277,
+       0.0099
+      ],
+      "b": [
+       0.0302,
+       1.1081,
+       0.0099
+      ],
+      "r": 0.0891
+     }
+    ]
+   },
+   {
+    "id": "pelvis",
+    "node": "FMA16202",
+    "capsules": [
+     {
+      "a": [
+       -0.0411,
+       0.8915,
+       -0.0122
+      ],
+      "b": [
+       -0.0411,
+       0.9555,
+       -0.0122
+      ],
+      "r": 0.0868
+     },
+     {
+      "a": [
+       0.0456,
+       0.8915,
+       -0.0122
+      ],
+      "b": [
+       0.0456,
+       0.9555,
+       -0.0122
+      ],
+      "r": 0.0868
+     }
+    ]
+   },
+   {
+    "id": "upperArm.left",
+    "node": "FMA23131",
+    "capsules": [
+     {
+      "a": [
+       0.1807,
+       1.2755,
+       -0.0312
+      ],
+      "b": [
+       0.2003,
+       1.1585,
+       -0.0377
+      ],
+      "r": 0.0368
+     }
+    ]
+   },
+   {
+    "id": "forearm.left",
+    "node": "FMA23468",
+    "capsules": [
+     {
+      "a": [
+       0.2147,
+       1.0774,
+       -0.0287
+      ],
+      "b": [
+       0.2445,
+       0.9143,
+       0.0111
+      ],
+      "r": 0.0273
+     }
+    ]
+   },
+   {
+    "id": "hand.left",
+    "node": "FMA24469",
+    "capsules": [
+     {
+      "a": [
+       0.2541,
+       0.8637,
+       0.0236
+      ],
+      "b": [
+       0.2632,
+       0.8165,
+       0.0354
+      ],
+      "r": 0.0211
+     }
+    ]
+   },
+   {
+    "id": "thigh.left",
+    "node": "FMA24475",
+    "capsules": [
+     {
+      "a": [
+       0.0822,
+       0.7,
+       -0.0193
+      ],
+      "b": [
+       0.0773,
+       0.5075,
+       -0.0174
+      ],
+      "r": 0.0576
+     }
+    ]
+   },
+   {
+    "id": "leg.left",
+    "node": "FMA24478",
+    "capsules": [
+     {
+      "a": [
+       0.0744,
+       0.3946,
+       -0.0182
+      ],
+      "b": [
+       0.0676,
+       0.1272,
+       -0.0248
+      ],
+      "r": 0.0368
+     }
+    ]
+   },
+   {
+    "id": "foot.left",
+    "node": "FMA24498",
+    "capsules": [
+     {
+      "a": [
+       0.1335,
+       0.0149,
+       0.0947
+      ],
+      "b": [
+       0.0652,
+       0.0489,
+       -0.0379
+      ],
+      "r": 0.0283
+     }
+    ]
+   },
+   {
+    "id": "upperArm.right",
+    "node": "FMA23130",
+    "capsules": [
+     {
+      "a": [
+       -0.1807,
+       1.2757,
+       -0.0313
+      ],
+      "b": [
+       -0.2005,
+       1.1587,
+       -0.0378
+      ],
+      "r": 0.0368
+     }
+    ]
+   },
+   {
+    "id": "forearm.right",
+    "node": "FMA23467",
+    "capsules": [
+     {
+      "a": [
+       -0.2147,
+       1.0777,
+       -0.0288
+      ],
+      "b": [
+       -0.2445,
+       0.9144,
+       0.0112
+      ],
+      "r": 0.0273
+     }
+    ]
+   },
+   {
+    "id": "hand.right",
+    "node": "FMA24468",
+    "capsules": [
+     {
+      "a": [
+       -0.254,
+       0.8639,
+       0.0236
+      ],
+      "b": [
+       -0.2632,
+       0.8163,
+       0.0354
+      ],
+      "r": 0.021
+     }
+    ]
+   },
+   {
+    "id": "thigh.right",
+    "node": "FMA24474",
+    "capsules": [
+     {
+      "a": [
+       -0.0823,
+       0.6998,
+       -0.0194
+      ],
+      "b": [
+       -0.0776,
+       0.5077,
+       -0.0176
+      ],
+      "r": 0.0578
+     }
+    ]
+   },
+   {
+    "id": "leg.right",
+    "node": "FMA24477",
+    "capsules": [
+     {
+      "a": [
+       -0.0747,
+       0.3947,
+       -0.0184
+      ],
+      "b": [
+       -0.0676,
+       0.1274,
+       -0.025
+      ],
+      "r": 0.0368
+     }
+    ]
+   },
+   {
+    "id": "foot.right",
+    "node": "FMA24497",
+    "capsules": [
+     {
+      "a": [
+       -0.1333,
+       0.015,
+       0.0944
+      ],
+      "b": [
+       -0.0652,
+       0.0489,
+       -0.038
+      ],
+      "r": 0.0282
+     }
+    ]
+   }
+  ],
+  "exclude": [
+   [
+    "head",
+    "neck"
+   ],
+   [
+    "neck",
+    "thorax.upper"
+   ],
+   [
+    "thorax.upper",
+    "thorax.lower"
+   ],
+   [
+    "thorax.lower",
+    "abdomen"
+   ],
+   [
+    "abdomen",
+    "pelvis"
+   ],
+   [
+    "upperArm.left",
+    "forearm.left"
+   ],
+   [
+    "forearm.left",
+    "hand.left"
+   ],
+   [
+    "thigh.left",
+    "leg.left"
+   ],
+   [
+    "leg.left",
+    "foot.left"
+   ],
+   [
+    "pelvis",
+    "thigh.left"
+   ],
+   [
+    "upperArm.right",
+    "forearm.right"
+   ],
+   [
+    "forearm.right",
+    "hand.right"
+   ],
+   [
+    "thigh.right",
+    "leg.right"
+   ],
+   [
+    "leg.right",
+    "foot.right"
+   ],
+   [
+    "pelvis",
+    "thigh.right"
+   ]
+  ]
+ }
+}
